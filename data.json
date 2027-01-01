@@ -26,6 +26,9 @@
    "id": "5555",
    "cat": "kids",
    "name": "طقم اطفالي",
+   "imgs": [
+    "images/5555-1798769789959.jpg"
+   ],
    "img": "images/5555-1798769789959.jpg",
    "sizes": [
     "6",
@@ -33,14 +36,14 @@
     "10"
    ],
    "colors": [
-    "ترينج احمد"
+    "ترينج اطفال تحفة"
    ],
    "price": 500,
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
    "isNew": true,
-   "sold": false,
-   "imgs": [
-    "images/5555-1798769789959.jpg"
-   ]
+   "sold": false
   },
   {
    "id": "2201",
