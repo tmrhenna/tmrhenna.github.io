@@ -3,6 +3,23 @@
  "wa2": "01555557111",
  "products": [
   {
+   "id": "6789",
+   "cat": "girls",
+   "name": "طقم اطفالي",
+   "img": "images/6789-1798771356048.jpg",
+   "sizes": [
+    "6",
+    "8",
+    "10"
+   ],
+   "colors": [
+    "T shirt pink and purple skirt"
+   ],
+   "price": 600,
+   "isNew": false,
+   "sold": false
+  },
+  {
    "id": "5555",
    "cat": "kids",
    "name": "طقم اطفالي",
