@@ -3,6 +3,23 @@
  "wa2": "01555557111",
  "products": [
   {
+   "id": "002",
+   "cat": "kids",
+   "name": "ترينج",
+   "img": "images/002-1798768947481.jpg",
+   "sizes": [
+    "14",
+    "15",
+    "16"
+   ],
+   "colors": [
+    "ترينج كحلي جديد"
+   ],
+   "price": 200,
+   "isNew": true,
+   "sold": false
+  },
+  {
    "id": "001",
    "cat": "girls",
    "name": "طقم اطفالي",
