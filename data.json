@@ -72,27 +72,6 @@
    "sold": false
   },
   {
-   "id": "W-104",
-   "cat": "women",
-   "name": "شبشب خروف فرو للشتا",
-   "imgs": [
-    "images/W-104-1798766215628.jpg"
-   ],
-   "img": "images/W-104-1798766215628.jpg",
-   "sizes": [
-    "36"
-   ],
-   "colors": [
-    "أوف وايت"
-   ],
-   "price": null,
-   "pmode": "ask",
-   "coll": false,
-   "video": null,
-   "isNew": true,
-   "sold": false
-  },
-  {
    "id": "1997",
    "cat": "kids",
    "name": "طقم باسكت ولادي تيشيرت وشورت",
