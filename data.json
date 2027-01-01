@@ -3,6 +3,30 @@
  "wa2": "01555557111",
  "products": [
   {
+   "id": "6667",
+   "cat": "girls",
+   "name": "طقم بناتي",
+   "imgs": [
+    "images/6667-1798828617070-0.jpg"
+   ],
+   "img": "images/6667-1798828617070-0.jpg",
+   "sizes": [
+    "4",
+    "6",
+    "8",
+    "10"
+   ],
+   "colors": [
+    "T shirt pink and purple skirt"
+   ],
+   "price": null,
+   "pmode": "hide",
+   "coll": true,
+   "video": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
    "id": "1930-1931",
    "cat": "kids",
    "name": "سوت ميلتون قطن",
