@@ -69,6 +69,9 @@
    "id": "W-104",
    "cat": "women",
    "name": "شبشب خروف فرو للشتا",
+   "imgs": [
+    "images/W-104-1798766215628.jpg"
+   ],
    "img": "images/W-104-1798766215628.jpg",
    "sizes": [
     "36"
@@ -77,11 +80,11 @@
     "أوف وايت"
    ],
    "price": null,
+   "pmode": "ask",
+   "coll": false,
+   "video": null,
    "isNew": true,
-   "sold": false,
-   "imgs": [
-    "images/W-104-1798766215628.jpg"
-   ]
+   "sold": false
   },
   {
    "id": "1997",
