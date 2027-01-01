@@ -115,6 +115,9 @@
    "id": "4367",
    "cat": "baby",
    "name": "طقم بيبي مقلّم بكابيشون",
+   "imgs": [
+    "images/4367-1798766219224.jpg"
+   ],
    "img": "images/4367-1798766219224.jpg",
    "sizes": [
     "6-12 شهر",
@@ -125,11 +128,11 @@
     "أخضر"
    ],
    "price": null,
-   "isNew": false,
-   "sold": false,
-   "imgs": [
-    "images/4367-1798766219224.jpg"
-   ]
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
+   "isNew": true,
+   "sold": false
   },
   {
    "id": "W-101",
