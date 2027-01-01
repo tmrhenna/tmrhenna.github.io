@@ -3,6 +3,17 @@
  "wa2": "01555557111",
  "products": [
   {
+   "id": "2201",
+   "cat": "kids",
+   "name": "ترينج",
+   "img": "images/2201-1798768994132.jpg",
+   "sizes": [],
+   "colors": [],
+   "price": null,
+   "isNew": true,
+   "sold": false
+  },
+  {
    "id": "002",
    "cat": "kids",
    "name": "ترينج",
