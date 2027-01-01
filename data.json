@@ -3,6 +3,20 @@
  "wa2": "01555557111",
  "products": [
   {
+   "id": "22022",
+   "cat": "women",
+   "name": "بيجامة حريمي",
+   "img": "images/22022-1798766581712.jpg",
+   "sizes": [
+    "10 سنوات",
+    "12 سنة"
+   ],
+   "colors": [],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
    "id": "2200",
    "cat": "women",
    "name": "بجامة قطن حريمي",
