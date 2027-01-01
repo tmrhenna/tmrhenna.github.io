@@ -17,7 +17,10 @@
    ],
    "price": 600,
    "isNew": true,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/6789-1798771681121.jpg"
+   ]
   },
   {
    "id": "5555",
@@ -34,7 +37,10 @@
    ],
    "price": 500,
    "isNew": true,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/5555-1798769789959.jpg"
+   ]
   },
   {
    "id": "2201",
@@ -51,7 +57,10 @@
    ],
    "price": 500,
    "isNew": true,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/2201-1798769520224.jpg"
+   ]
   },
   {
    "id": "W-104",
@@ -66,7 +75,10 @@
    ],
    "price": null,
    "isNew": true,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/W-104-1798766215628.jpg"
+   ]
   },
   {
    "id": "1997",
@@ -85,7 +97,10 @@
    ],
    "price": null,
    "isNew": false,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/1997-1798766217495.jpg"
+   ]
   },
   {
    "id": "4367",
@@ -102,7 +117,10 @@
    ],
    "price": null,
    "isNew": false,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/4367-1798766219224.jpg"
+   ]
   },
   {
    "id": "W-101",
@@ -120,7 +138,10 @@
    ],
    "price": null,
    "isNew": false,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/W-101-1798766221021.jpg"
+   ]
   },
   {
    "id": "W-102",
@@ -138,7 +159,10 @@
    ],
    "price": null,
    "isNew": false,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/W-102-1798766223087.jpg"
+   ]
   },
   {
    "id": "W-103",
@@ -156,7 +180,10 @@
    ],
    "price": null,
    "isNew": false,
-   "sold": false
+   "sold": false,
+   "imgs": [
+    "images/W-103-1798766224818.jpg"
+   ]
   }
  ]
 }
