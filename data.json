@@ -186,6 +186,9 @@
    "id": "W-103",
    "cat": "women",
    "name": "بيجامة ديزي أبيض وبينك",
+   "imgs": [
+    "images/W-103-1798766224818.jpg"
+   ],
    "img": "images/W-103-1798766224818.jpg",
    "sizes": [
     "S",
@@ -197,11 +200,11 @@
     "أبيض وبينك"
    ],
    "price": null,
-   "isNew": false,
-   "sold": false,
-   "imgs": [
-    "images/W-103-1798766224818.jpg"
-   ]
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
+   "isNew": true,
+   "sold": false
   }
  ]
 }
