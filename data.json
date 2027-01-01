@@ -3,23 +3,6 @@
  "wa2": "01555557111",
  "products": [
   {
-   "id": "001",
-   "cat": "girls",
-   "name": "طقم اطفالي",
-   "img": "images/001-1798768655615.jpg",
-   "sizes": [
-    "2",
-    "3",
-    "4"
-   ],
-   "colors": [
-    "بلوزه اسود"
-   ],
-   "price": 500,
-   "isNew": true,
-   "sold": false
-  },
-  {
    "id": "W-104",
    "cat": "women",
    "name": "شبشب خروف فرو للشتا",
