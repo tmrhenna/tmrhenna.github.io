@@ -90,6 +90,9 @@
    "id": "1997",
    "cat": "kids",
    "name": "طقم باسكت ولادي تيشيرت وشورت",
+   "imgs": [
+    "images/1997-1798766217495.jpg"
+   ],
    "img": "images/1997-1798766217495.jpg",
    "sizes": [
     "6 سنين",
@@ -102,11 +105,11 @@
     "رمادي"
    ],
    "price": null,
-   "isNew": false,
-   "sold": false,
-   "imgs": [
-    "images/1997-1798766217495.jpg"
-   ]
+   "pmode": "hide",
+   "coll": true,
+   "video": null,
+   "isNew": true,
+   "sold": false
   },
   {
    "id": "4367",
