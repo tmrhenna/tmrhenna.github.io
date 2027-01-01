@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="th-version" content="2027-01-01 v5">
+<meta name="th-version" content="2027-01-01 v6">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تمر حنة | Tmr Henna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,10 @@ nav a:hover{background:var(--soft)}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2e1650;font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}.gp{left:8px}.gn{right:8px}
 .ask{display:inline-block;font-weight:800;color:#b45309;text-decoration:none;border:1.5px dashed #f59e0b;border-radius:12px;padding:6px 10px;background:color-mix(in srgb,#f59e0b 10%,transparent)}
 .askp{width:100%;font-size:14px}
+.vs{flex:0 0 100%;width:100%;height:100%;position:relative;display:block;background:#1f0d38;border:0;padding:0;scroll-snap-align:start;overflow:hidden}.ph>.vs{position:absolute;inset:0}.vs video,.vs iframe{width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}.vs img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vs.lk{background-size:cover;background-position:center;color:#fff;text-decoration:none}.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(155,51,173,.92);color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}.lkt{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:800;text-shadow:0 1px 4px #000}
+.vbadge{position:absolute;top:12px;left:12px;background:#9b33ad;color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.grp{grid-column:1/-1;font-size:22px;margin:8px 0 -6px;color:var(--orch)}
 .err{color:#c0392b;font-size:13px;min-height:1em}
 </style>
 <section class="band shop" id="shop"><div class="wrap">
@@ -237,6 +241,9 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
         <label for="fImg">صور المنتج (تقدري تختاري كذا صورة مرة واحدة)</label><input id="fImg" type="file" accept="image/*" multiple>
         <p class="help"><span id="fImgCount"></span> أول صورة هي اللي بتظهر الأول. دوسي × عشان تشيلي صورة.</p>
         <div class="thumbs" id="fThumbs"></div>
+        <label for="fVidLink">فيديو للمنتج (اختياري): لينك يوتيوب أو فيسبوك أو إنستجرام أو تيك توك</label><input id="fVidLink" dir="ltr" inputmode="url" placeholder="https://youtu.be/...">
+        <label for="fVid">أو ارفعي فيديو قصير من الجهاز (لحد 25 ميجا، والأفضل MP4)</label><input id="fVid" type="file" accept="video/mp4,video/webm,video/quicktime">
+        <p class="help"><span id="fVidInfo"></span> <button type="button" class="sm del" id="fVidRm" hidden>شيلي الفيديو</button></p>
         <div class="f2">
           <div><label for="fName">اسم المنتج</label><input id="fName" placeholder="مثلاً: بيجامة قطن بناتي"></div>
           <div><label for="fCode">الكود</label><input id="fCode" placeholder="مثلاً: 2201"></div>
@@ -308,6 +315,13 @@ const pm=p=>p.pmode||'show';
 const priceTxt=p=>pm(p)==='hide'?'':pm(p)==='ask'?'مفاجأة! ابعتيلنا واعرفي سعره 🎁':p.price?p.price+' ج.م':'السعر على واتساب';
 const showPrice=p=>pm(p)==='show'&&p.price;
 const imgsOf=p=>Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null};
+const vidFromLink=u=>{u=String(u||'').trim();if(!u)return null;const y=ytId(u);if(y)return {type:'yt',id:y};if(/facebook\.com|fb\.watch/.test(u))return {type:'fb',url:u};if(/^https?:\/\//.test(u))return {type:'link',url:u};return null};
+function vidSlide(p,poster){const v=p.video;if(!v)return '';
+ if(v.type==='file')return `<div class="vs"><video src="${esc(v.src)}" controls playsinline preload="metadata"${poster?` poster="${poster}"`:''}></video></div>`;
+ if(v.type==='yt')return `<button class="vs yt" type="button" data-yt="${esc(v.id)}" aria-label="شغّلي الفيديو"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></button>`;
+ if(v.type==='fb')return `<div class="vs"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v.url)}&show_text=false" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو ${esc(p.name)}"></iframe></div>`;
+ return `<a class="vs lk" href="${esc(v.url)}" target="_blank" rel="noopener"${poster?` style="background-image:url('${poster}')"`:''}><span class="play">▶</span><span class="lkt">شوفي الفيديو</span></a>`}
 const inCat=p=>cat==='all'||(cat==='coll'?!!p.coll:p.cat===cat);
 
 function nums(){
@@ -324,16 +338,19 @@ function chips(){
 function grid(){
  const list=P().filter(inCat);
  if(!list.length){$('grid').innerHTML='<p class="empty">مفيش منتجات في القسم ده دلوقتي.</p>';return}
- $('grid').innerHTML=list.map(p=>{const s=sel[p.id]||{};const one=p.colors.length===1;return `<article class="card${p.sold?' sold':''}">
-  <div class="ph">${(()=>{const ims=imgsOf(p);return ims.length>1?`<div class="gal" dir="ltr">${ims.map((u,k)=>`<img src="${u}" alt="${esc(p.name)} ${k+1}" loading="lazy">`).join('')}</div><span class="cnt">1/${ims.length}</span><button class="gnav gp" data-gp="-1" aria-label="الصورة اللي قبلها">‹</button><button class="gnav gn" data-gp="1" aria-label="الصورة اللي بعدها">›</button>`:ims[0]?`<img src="${ims[0]}" alt="${esc(p.name)}" loading="lazy">`:''})()}<span class="tag${p.sold?' soldtag':''}">${p.sold?'خلصت':p.isNew?'جديد':p.coll?'كولكشن · '+imgsOf(p).length+' صورة':esc(CATN[p.cat]||'')}</span></div>
+ if(cat==='coll'){const kids=list.filter(p=>p.cat!=='women'),wom=list.filter(p=>p.cat==='women');
+  $('grid').innerHTML=(kids.length?'<h3 class="grp">كولكشن أطفال</h3>'+kids.map(card).join(''):'')+(wom.length?'<h3 class="grp">كولكشن حريمي</h3>'+wom.map(card).join(''):'');return}
+ $('grid').innerHTML=list.map(card).join('');
+}
+function card(p){const s=sel[p.id]||{};const one=p.colors.length===1;return `<article class="card${p.sold?' sold':''}">
+  <div class="ph">${(()=>{const ims=imgsOf(p);const vs=vidSlide(p,ims[0]);const n=ims.length+(vs?1:0);return n>1?`<div class="gal" dir="ltr">${ims.map((u,k)=>`<img src="${u}" alt="${esc(p.name)} ${k+1}" loading="lazy">`).join('')}${vs}</div><span class="cnt">1/${n}</span><button class="gnav gp" data-gp="-1" aria-label="الصورة اللي قبلها">‹</button><button class="gnav gn" data-gp="1" aria-label="الصورة اللي بعدها">›</button>`:vs?vs:ims[0]?`<img src="${ims[0]}" alt="${esc(p.name)}" loading="lazy">`:''})()}${p.video?'<span class="vbadge">▶ فيديو</span>':''}<span class="tag${p.sold?' soldtag':''}">${p.sold?'خلصت':p.isNew?'جديد':p.coll?'كولكشن · '+imgsOf(p).length+' صورة':esc(CATN[p.cat]||'')}</span></div>
   <div class="bd"><div><h3>${esc(p.name)}</h3><div class="code">كود ${esc(p.id)}</div></div>
    ${pm(p)==='hide'?'':pm(p)==='ask'?`<a class="ask" href="#" data-askprice="${esc(p.id)}">${esc(priceTxt(p))}</a>`:`<div class="price">${esc(priceTxt(p))}</div>`}
    ${p.sizes.length?`<div><div class="lbl">المقاس</div><div class="opts">${p.sizes.map(z=>`<button class="opt" data-p="${esc(p.id)}" data-k="size" data-v="${esc(z)}" aria-pressed="${s.size===z||p.sizes.length===1}">${esc(z)}</button>`).join('')}</div></div>`:''}
    ${p.colors.length?`<div><div class="lbl">اللون</div><div class="opts">${p.colors.map(z=>`<button class="opt" data-p="${esc(p.id)}" data-k="color" data-v="${esc(z)}" aria-pressed="${s.color===z||one}">${esc(z)}</button>`).join('')}</div></div>`:''}
    <div class="err" data-e="${esc(p.id)}"></div>
    <button class="btn add" data-add="${esc(p.id)}"${p.sold?' disabled style="opacity:.5"':''}>${p.sold?'خلصت':'أضيفي للسلة'}</button>
-   ${p.coll&&imgsOf(p).length>1?`<a class="btn ghost askp" href="#" data-askpic="${esc(p.id)}">اسألي عن الصورة دي على واتساب</a>`:''}</div></article>`}).join('');
-}
+   ${p.coll&&imgsOf(p).length>1?`<a class="btn ghost askp" href="#" data-askpic="${esc(p.id)}">اسألي عن الصورة دي على واتساب</a>`:''}</div></article>`}
 function count(){$('count').textContent=cart.reduce((a,c)=>a+c.q,0)}
 function items(){
  cart=cart.filter(c=>find(c.id));
@@ -368,8 +385,9 @@ renderAll();
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
 document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){cat=a.dataset.jump;chips();grid()}});
-$('grid').addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const c=g.parentElement.querySelector('.cnt');if(c)c.textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+'/'+g.children.length},true);
+$('grid').addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const c=g.parentElement.querySelector('.cnt');if(c)c.textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+'/'+g.children.length;g.querySelectorAll('video').forEach(v=>{if(!v.paused&&Math.abs(v.parentElement.offsetLeft-g.scrollLeft)>g.clientWidth/2)v.pause()})},true);
 $('grid').addEventListener('click',e=>{
+ const yt=e.target.closest('[data-yt]');if(yt){const d=document.createElement('div');d.className='vs';d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.dataset.yt)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="فيديو"></iframe>`;yt.replaceWith(d);return}
  const gn=e.target.closest('[data-gp]');if(gn){const g=gn.parentElement.querySelector('.gal');g.scrollBy({left:(+gn.dataset.gp)*g.clientWidth,behavior:'smooth'});return}
  const ap=e.target.closest('[data-askprice]');if(ap){const p=find(ap.dataset.askprice);ap.href='https://wa.me/'+intl(DATA.wa1)+'?text='+encodeURIComponent('أهلاً تمر حنة 🌸 عايزة أعرف سعر '+p.name+' - كود '+p.id);ap.target='_blank';return}
  const aq=e.target.closest('[data-askpic]');if(aq){const p=find(aq.dataset.askpic),g=aq.closest('.card').querySelector('.gal');const n=g?Math.round(g.scrollLeft/g.clientWidth)+1:1;aq.href='https://wa.me/'+intl(DATA.wa1)+'?text='+encodeURIComponent('أهلاً تمر حنة 🌸 عايزة أسأل عن '+p.name+' - كود '+p.id+' - صورة رقم '+n);aq.target='_blank';return}
@@ -393,7 +411,7 @@ $('openCart').addEventListener('click',()=>open(true));$('closeCart').addEventLi
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 
 /* ====== صفحة الإدارة ====== */
-let editId=null,fImgs=[];
+let editId=null,fImgs=[],fVideo=null;
 const amsg=(t,bad)=>{$('aMsg').textContent=t;$('aMsg').style.color=bad?'#b3261e':'var(--ok)'};
 const ghCfg=()=>{try{const c=JSON.parse(localStorage.getItem('th_gh')||'null');return c&&c.token&&c.repo?c:null}catch(e){return null}};
 async function gh(path,opt={}){const c=ghCfg();return fetch('https://api.github.com/repos/'+c.repo+(path?'/contents/'+path:''),{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:opt.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}
@@ -408,7 +426,9 @@ async function doPublish(){
  badge('جاري النشر…');amsg('جاري نشر التعديل على الموقع…');
  const todo=[];for(const p of P()){p.imgs=imgsOf(p).slice();p.imgs.forEach((u,k)=>{if(u.startsWith('data:'))todo.push([p,k])})}
  let n=0;for(const [p,k] of todo){n++;badge('جاري رفع الصور '+n+'/'+todo.length);const name='images/'+slug(p.id)+'-'+Date.now()+'-'+k+'.jpg';await ghPut(name,p.imgs[k].split(',')[1],'صورة: '+p.name);p.imgs[k]=name}
- for(const p of P())p.img=p.imgs[0]||null;badge('جاري النشر…');
+ for(const p of P())p.img=p.imgs[0]||null;
+ for(const p of P())if(p.video&&p.video.type==='file'&&String(p.video.src).startsWith('data:')){badge('جاري رفع الفيديو… ممكن ياخد دقيقة');const ext=(p.video.src.match(/^data:video\/(\w+)/)||[,'mp4'])[1].replace('quicktime','mov');const name='videos/'+slug(p.id)+'-'+Date.now()+'.'+ext;await ghPut(name,p.video.src.split(',')[1],'فيديو: '+p.name);p.video.src=name}
+ badge('جاري النشر…');
  await ghPut('data.json',b64u(JSON.stringify(DATA,null,1)),'تحديث المنتجات');
  try{localStorage.removeItem('th_admin_draft')}catch(e){}
  badge('اتنشر ✓');amsg('اتنشر ✓ هيظهر للناس على الموقع خلال دقيقة أو اتنين.');alist();
@@ -460,14 +480,19 @@ $('ghOff').addEventListener('click',()=>{try{localStorage.removeItem('th_gh')}ca
 function alist(){
  $('aCount').textContent=P().length;
  $('aList').innerHTML=P().map((p,i)=>`<div class="row">${imgsOf(p)[0]?`<img src="${imgsOf(p)[0]}" alt="">`:'<span class="prev" style="width:64px;margin:0"></span>'}
- <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(CATN[p.cat]||'')}${p.coll?' · كولكشن':''} · ${imgsOf(p).length} صورة · ${esc(priceTxt(p)||'من غير سعر')}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.join('، ')):''}</small></div>
+ <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(CATN[p.cat]||'')}${p.coll?' · كولكشن':''} · ${imgsOf(p).length} صورة${p.video?' + فيديو':''} · ${esc(priceTxt(p)||'من غير سعر')}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.join('، ')):''}</small></div>
  <div class="acts"><button class="sm" data-a="edit" data-i="${i}">تعديل</button><button class="sm${p.sold?' on':''}" data-a="sold" data-i="${i}">${p.sold?'رجّعيه متاح':'علّمي إنه خلص'}</button><button class="sm" data-a="up" data-i="${i}"${i?'':' disabled'}>↑ لفوق</button><button class="sm del" data-a="del" data-i="${i}">امسحي</button></div></div>`).join('');
 }
 function thumbs(){$('fThumbs').innerHTML=fImgs.map((u,k)=>`<div class="th"><img src="${u}" alt=""><button type="button" data-rm="${k}" aria-label="شيلي الصورة">×</button>${k?'':'<span>الأساسية</span>'}</div>`).join('');$('fImgCount').textContent=fImgs.length?fImgs.length+' صورة':''}
-function resetForm(){editId=null;fImgs=[];$('pf').reset();thumbs();$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
+function vidInfo(){const v=fVideo;$('fVidInfo').textContent=!v?'':v.type==='file'?'فيديو مرفوع من الجهاز'+(v.size?' ('+(v.size/1048576).toFixed(1)+' ميجا)':'')+' ✓':v.type==='yt'?'فيديو يوتيوب ✓':v.type==='fb'?'فيديو فيسبوك ✓':'لينك فيديو ✓';$('fVidRm').hidden=!v}
+function resetForm(){editId=null;fImgs=[];fVideo=null;$('pf').reset();thumbs();vidInfo();$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
 const split=s=>s.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const W=700,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
 $('fImg').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('fErr').textContent='';let bad=0;for(const f of fs){$('fImgCount').textContent='بجهّز الصور…';try{fImgs.push(await shrink(f))}catch(err){bad++}}e.target.value='';thumbs();if(bad)$('fErr').textContent=bad+' صورة مااتفتحتش. جربي صور JPG أو PNG.';if(fImgs.length>1)$('fColl').checked=$('fColl').checked||fImgs.length>=3});
+$('fVid').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1048576){$('fErr').textContent='الفيديو أكبر من 25 ميجا. ارفعيه على يوتيوب (ممكن يكون غير مدرج Unlisted) وحطي اللينك.';e.target.value='';return}
+ const r=new FileReader();r.onload=()=>{fVideo={type:'file',src:r.result,size:f.size};$('fVidLink').value='';$('fErr').textContent=/quicktime/.test(f.type)?'ملحوظة: فيديو الآيفون (MOV) ممكن مايشتغلش على كل الموبايلات. الأضمن MP4 أو لينك يوتيوب.':'';vidInfo()};r.readAsDataURL(f);e.target.value=''});
+$('fVidLink').addEventListener('change',()=>{const v=vidFromLink($('fVidLink').value);if($('fVidLink').value.trim()&&!v){$('fErr').textContent='اللينك ده مش مفهوم. حطي لينك فيديو كامل بيبدأ بـ https.';return}fVideo=v;vidInfo()});
+$('fVidRm').addEventListener('click',()=>{fVideo=null;$('fVidLink').value='';vidInfo()});
 $('fThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;fImgs.splice(+b.dataset.rm,1);thumbs()});
 $('pf').addEventListener('submit',e=>{
  e.preventDefault();
@@ -477,14 +502,14 @@ $('pf').addEventListener('submit',e=>{
  const old=editId?find(editId):null;
  if(!fImgs.length){$('fErr').textContent='اختاري صورة واحدة على الأقل.';return}
  const pr=parseFloat(($('fPrice').value||'').replace(/[^\d.]/g,''));
- const p={id:code,cat:$('fCat').value,name,imgs:fImgs.slice(),img:fImgs[0],sizes:split($('fSizes').value),colors:split($('fColors').value),price:pr>0?pr:null,pmode:$('fPmode').value,coll:$('fColl').checked,isNew:$('fNew').checked,sold:old?old.sold:false};
+ const p={id:code,cat:$('fCat').value,name,imgs:fImgs.slice(),img:fImgs[0],sizes:split($('fSizes').value),colors:split($('fColors').value),price:pr>0?pr:null,pmode:$('fPmode').value,coll:$('fColl').checked,video:(()=>{const l=vidFromLink($('fVidLink').value);return l||(fVideo&&fVideo.type==='file'?{type:'file',src:fVideo.src}:fVideo)||null})(),isNew:$('fNew').checked,sold:old?old.sold:false};
  if(old){P()[P().indexOf(old)]=p;cart.forEach(c=>{if(c.id===editId)c.id=code})}else P().unshift(p);
  resetForm();changed();
 });
 $('fCancel').addEventListener('click',resetForm);
 $('aList').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,p=P()[i];
- if(b.dataset.a==='edit'){editId=p.id;fImgs=imgsOf(p).slice();thumbs();$('fPmode').value=pm(p);$('fColl').checked=!!p.coll;$('fName').value=p.name;$('fCode').value=p.id;$('fCat').value=p.cat;$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');$('fColors').value=p.colors.join('، ');$('fNew').checked=!!p.isNew;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.a==='edit'){editId=p.id;fImgs=imgsOf(p).slice();thumbs();fVideo=p.video?{...p.video}:null;$('fVidLink').value=p.video&&p.video.type!=='file'?(p.video.url||('https://youtu.be/'+p.video.id)):'';vidInfo();$('fPmode').value=pm(p);$('fColl').checked=!!p.coll;$('fName').value=p.name;$('fCode').value=p.id;$('fCat').value=p.cat;$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');$('fColors').value=p.colors.join('، ');$('fNew').checked=!!p.isNew;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.a==='sold'){p.sold=!p.sold;changed();return}
  if(b.dataset.a==='up'&&i){P().splice(i-1,0,P().splice(i,1)[0]);changed();return}
  if(b.dataset.a==='del'){if(b.dataset.sure){P().splice(i,1);changed()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}
