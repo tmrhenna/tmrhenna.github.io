@@ -211,14 +211,13 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 </style>
 <div class="adm" id="adm" role="dialog" aria-label="صفحة الإدارة">
   <div class="ah"><h2>إدارة تمر حنة</h2>
-    <button class="btn" id="aSave" type="button">احفظي الموقع</button>
+    <span id="pubBadge" style="font-size:14px;color:#e8d7f6"></span>
     <button class="btn ghost" id="aClose" type="button" style="color:#fff">رجوع للموقع</button></div>
   <div class="ab">
     <div class="box"><h3>إزاي تشتغلي هنا</h3>
-      <ol class="steps2"><li>ضيفي أو عدّلي المنتجات من تحت، والتغيير بيظهر على الموقع قدامك على طول.</li>
-      <li>لما تخلصي دوسي «احفظي الموقع»، هيتحفظ ملف اسمه <b>index.html</b> على جهازك.</li>
-      <li>ادخلي Netlify ← الموقع ← <b>Deploys</b>، واسحبي الملف هناك. اللينك نفسه مش بيتغير.</li></ol>
-      <p class="help">التعديلات بتفضل محفوظة على الجهاز ده لحد ما ترفعي الملف، بس الأضمن ترفعي على طول بعد ما تخلصي.</p>
+      <ol class="steps2"><li>ضيفي أو عدّلي المنتجات من تحت.</li>
+      <li>أول ما تدوسي حفظ، التعديل بيتنشر لوحده على الموقع، وبيظهر للناس خلال دقيقة أو اتنين.</li>
+      <li>أول مرة بس: اربطي الصفحة بـ GitHub من المربع اللي تحت «ربط الموقع بـ GitHub».</li></ol>
       <p class="msg" id="aMsg"></p></div>
 
     <div class="box" id="formBox"><h3 id="fTitle">أضيفي منتج جديد</h3>
@@ -242,6 +241,20 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 
     <div class="box"><h3>المنتجات (<span id="aCount">0</span>)</h3><div class="alist" id="aList"></div></div>
 
+    <div class="box" id="ghBox"><h3>ربط الموقع بـ GitHub (مرة واحدة)</h3>
+      <p class="help" id="ghState">مش مربوط لسه. التعديلات هتفضل على الجهاز ده بس لحد ما تربطي.</p>
+      <div class="f2"><div><label for="ghRepo">اسم المشروع</label><input id="ghRepo" dir="ltr" value="tmrhenna/tmrhenna.github.io"></div>
+      <div><label for="ghTok">كود الدخول (Token)</label><input id="ghTok" dir="ltr" type="password" autocomplete="off" placeholder="github_pat_..."></div></div>
+      <p class="help">الكود ده بيتحفظ على الجهاز ده بس. ماتبعتيهوش لحد، ولا تكتبيه في أي شات.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" type="button" id="ghSave">اربطي واختبري</button>
+        <button class="btn ghost" type="button" id="ghPub">انشري كل حاجة دلوقتي</button>
+        <button class="sm del" type="button" id="ghOff">افصلي الربط من الجهاز ده</button></div>
+      <p class="msg" id="ghMsg"></p></div>
+
+    <div class="box"><h3>نسخة احتياطية</h3><p class="help">ينزّلك ملف index.html فيه كل المنتجات، لو حبيتي تحتفظي بنسخة.</p>
+      <button class="btn ghost" type="button" id="aSave" style="margin-top:10px">نزّلي نسخة احتياطية</button></div>
+
     <div class="box"><h3>أرقام الواتساب</h3>
       <div class="f2"><div><label for="w1">الرقم الأول</label><input id="w1" dir="ltr" inputmode="tel"></div>
       <div><label for="w2">الرقم التاني (اختياري)</label><input id="w2" dir="ltr" inputmode="tel"></div></div>
@@ -255,7 +268,6 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 /* ====== بيانات الموقع: بتتعدل من صفحة الإدارة (افتحي اللينك وفي آخره #admin) ====== */
 const SRC=JSON.parse(document.getElementById('siteData').textContent);
 let DATA=SRC;
-try{const d=JSON.parse(localStorage.getItem('th_admin_draft')||'null');if(d&&d.products)DATA=d}catch(e){}
 const CATS=[['all','الكل'],['kids','أولادي'],['girls','بناتي'],['baby','بيبي'],['women','حريمي']];
 const CATN=Object.fromEntries(CATS);
 const GOV=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
@@ -322,6 +334,8 @@ const renderAll=()=>{nums();chips();grid();count()};
 
 $('gov').innerHTML='<option value="">اختاري المحافظة</option>'+GOV.map(g=>`<option>${g}</option>`).join('');
 renderAll();
+/* المنتجات بتتحمل من data.json على GitHub، ولو مش موجود بيفضل الموقع شغال بالبيانات اللي جواه */
+(async()=>{try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d&&Array.isArray(d.products)){DATA=d;renderAll();if($('adm').classList.contains('on'))alist()}}catch(e){}})();
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
 document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){cat=a.dataset.jump;chips();grid()}});
@@ -347,9 +361,41 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 
 /* ====== صفحة الإدارة ====== */
 let editId=null,newImg=null;
-const draft=()=>{try{localStorage.setItem('th_admin_draft',JSON.stringify(DATA));return true}catch(e){return false}};
 const amsg=(t,bad)=>{$('aMsg').textContent=t;$('aMsg').style.color=bad?'#b3261e':'var(--ok)'};
-const changed=()=>{const ok=draft();renderAll();alist();amsg(ok?'اتحفظ التعديل على الجهاز ده. متنسيش «احفظي الموقع» وترفعيه على Netlify.':'التعديل ظاهر قدامك، بس مقدرتش أحفظه على الجهاز (المساحة خلصت). دوسي «احفظي الموقع» دلوقتي عشان مايضيعش.',!ok)};
+const ghCfg=()=>{try{const c=JSON.parse(localStorage.getItem('th_gh')||'null');return c&&c.token&&c.repo?c:null}catch(e){return null}};
+async function gh(path,opt={}){const c=ghCfg();return fetch('https://api.github.com/repos/'+c.repo+(path?'/contents/'+path:''),{...opt,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}
+const ghErr=s=>s===401?'كود الدخول غلط أو انتهت صلاحيته. اعملي كود جديد.':s===403||s===404?'الكود مالوش صلاحية تعديل على المشروع ده. اتأكدي إنك اخترتي tmrhenna.github.io وصلاحية Contents: Read and write.':s===409||s===422?'حصل تعارض، جربي تاني.':'حصلت مشكلة ('+s+'). جربي تاني.';
+async function ghPut(path,b64,msg){let sha;const g=await gh(path);if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
+ const r=await gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:b64,...(sha?{sha}:{})})});if(!r.ok)throw r.status}
+const b64u=t=>{const b=new TextEncoder().encode(t);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)};
+const slug=s=>String(s).replace(/[^A-Za-z0-9-]/g,'_')||'p';
+const badge=t=>{$('pubBadge').textContent=t};
+async function doPublish(){
+ badge('جاري النشر…');amsg('جاري نشر التعديل على الموقع…');
+ for(const p of P())if(p.img&&p.img.startsWith('data:')){const name='images/'+slug(p.id)+'-'+Date.now()+'.jpg';await ghPut(name,p.img.split(',')[1],'صورة: '+p.name);p.img=name}
+ await ghPut('data.json',b64u(JSON.stringify(DATA,null,1)),'تحديث المنتجات');
+ try{localStorage.removeItem('th_admin_draft')}catch(e){}
+ badge('اتنشر ✓');amsg('اتنشر ✓ هيظهر للناس على الموقع خلال دقيقة أو اتنين.');alist();
+}
+let pubQ=Promise.resolve();
+const publish=()=>{pubQ=pubQ.then(doPublish).catch(s=>{badge('مااتنشرش');amsg((typeof s==='number'?ghErr(s):'مفيش اتصال بالنت. ')+' التعديل محفوظ على الجهاز ده، ودوسي «انشري كل حاجة دلوقتي» لما تحبي.',true)})};
+const changed=()=>{renderAll();alist();
+ if(ghCfg()){try{localStorage.setItem('th_admin_draft',JSON.stringify(DATA))}catch(e){}publish()}
+ else{let ok=true;try{localStorage.setItem('th_admin_draft',JSON.stringify(DATA))}catch(e){ok=false}amsg(ok?'التعديل ظاهر على الجهاز ده بس. اربطي الصفحة بـ GitHub من تحت عشان يتنشر للناس لوحده.':'التعديل ظاهر قدامك بس مش محفوظ. اربطي الصفحة بـ GitHub من تحت.',true)}};
+function ghShow(){const c=ghCfg();$('ghState').textContent=c?'مربوط ✓ بمشروع '+c.repo+'. أي تعديل بيتنشر لوحده.':'مش مربوط لسه. التعديلات هتفضل على الجهاز ده بس لحد ما تربطي.';$('ghState').style.color=c?'var(--ok)':'';if(c)$('ghRepo').value=c.repo;
+ let d=null;try{d=JSON.parse(localStorage.getItem('th_admin_draft')||'null')}catch(e){}if(d&&d.products)amsg('فيه تعديلات على الجهاز ده لسه مااتنشرتش. دوسي «انشري كل حاجة دلوقتي».',true)}
+$('ghSave').addEventListener('click',async()=>{
+ const repo=$('ghRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=$('ghTok').value.trim();
+ if(!repo||!token){$('ghMsg').textContent='اكتبي اسم المشروع وكود الدخول.';return}
+ try{localStorage.setItem('th_gh',JSON.stringify({repo,token}))}catch(e){$('ghMsg').textContent='المتصفح ده مش بيسمح بالحفظ. جربي كروم عادي (مش تصفح متخفي).';return}
+ $('ghMsg').textContent='بختبر الربط…';
+ try{const r=await gh('');if(!r.ok)throw r.status;const j=await r.json();if(!(j.permissions&&j.permissions.push))throw 403;
+  $('ghTok').value='';$('ghMsg').style.color='var(--ok)';$('ghMsg').textContent='الربط نجح ✓ من دلوقتي أي تعديل هيتنشر لوحده.';ghShow();
+  let d=null;try{d=JSON.parse(localStorage.getItem('th_admin_draft')||'null')}catch(e){}if(d&&d.products){DATA=d;renderAll();alist()}publish();
+ }catch(s){try{localStorage.removeItem('th_gh')}catch(e){}$('ghMsg').style.color='#b3261e';$('ghMsg').textContent=typeof s==='number'?ghErr(s):'مفيش اتصال بالنت.';ghShow()}
+});
+$('ghPub').addEventListener('click',()=>{if(!ghCfg()){$('ghMsg').textContent='اربطي الأول.';return}let d=null;try{d=JSON.parse(localStorage.getItem('th_admin_draft')||'null')}catch(e){}if(d&&d.products){DATA=d;renderAll();alist()}publish()});
+$('ghOff').addEventListener('click',()=>{try{localStorage.removeItem('th_gh')}catch(e){}ghShow();$('ghMsg').textContent='اتفصل الربط من الجهاز ده.'});
 function alist(){
  $('aCount').textContent=P().length;
  $('aList').innerHTML=P().map((p,i)=>`<div class="row">${p.img?`<img src="${p.img}" alt="">`:'<span class="prev" style="width:64px;margin:0"></span>'}
@@ -389,10 +435,9 @@ $('aSave').addEventListener('click',()=>{
  html.querySelector('#aMsg').textContent='';
  const blob=new Blob(['<!DOCTYPE html>\n'+html.outerHTML],{type:'text/html'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();
- try{localStorage.removeItem('th_admin_draft')}catch(e){}
- amsg('اتحفظ ملف index.html على جهازك. ارفعيه دلوقتي على Netlify من صفحة Deploys. لو الملف مانزلش، جربي من متصفح Chrome على الكمبيوتر.');
+ amsg('اتنزلت نسخة احتياطية من الموقع على جهازك.');
 });
-const adm=v=>{$('adm').classList.toggle('on',v);if(v){$('w1').value=DATA.wa1||'';$('w2').value=DATA.wa2||'';alist()}};
+const adm=v=>{$('adm').classList.toggle('on',v);if(v){$('w1').value=DATA.wa1||'';$('w2').value=DATA.wa2||'';alist();ghShow()}};
 const route=()=>adm(location.hash==='#admin');
 window.addEventListener('hashchange',route);route();
 $('aClose').addEventListener('click',()=>{if(location.hash==='#admin')history.replaceState(null,'',location.pathname);adm(false)});
