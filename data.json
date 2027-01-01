@@ -1,0 +1,111 @@
+{
+ "wa1": "01025553311",
+ "wa2": "01555557111",
+ "products": [
+  {
+   "id": "W-104",
+   "cat": "women",
+   "name": "شبشب خروف فرو للشتا",
+   "img": "images/W-104-1798766215628.jpg",
+   "sizes": [
+    "36"
+   ],
+   "colors": [
+    "أوف وايت"
+   ],
+   "price": null,
+   "isNew": true,
+   "sold": false
+  },
+  {
+   "id": "1997",
+   "cat": "kids",
+   "name": "طقم باسكت ولادي تيشيرت وشورت",
+   "img": "images/1997-1798766217495.jpg",
+   "sizes": [
+    "6 سنين",
+    "8 سنين",
+    "10 سنين",
+    "12 سنة"
+   ],
+   "colors": [
+    "أخضر",
+    "رمادي"
+   ],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
+   "id": "4367",
+   "cat": "baby",
+   "name": "طقم بيبي مقلّم بكابيشون",
+   "img": "images/4367-1798766219224.jpg",
+   "sizes": [
+    "6-12 شهر",
+    "12-24 شهر"
+   ],
+   "colors": [
+    "كحلي",
+    "أخضر"
+   ],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
+   "id": "W-101",
+   "cat": "women",
+   "name": "قميص نوم فلورال بياقة",
+   "img": "images/W-101-1798766221021.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    "بينك فلورال"
+   ],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
+   "id": "W-102",
+   "cat": "women",
+   "name": "بيجامة شورت رمادي مطبوعة",
+   "img": "images/W-102-1798766223087.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    "رمادي فاتح"
+   ],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  },
+  {
+   "id": "W-103",
+   "cat": "women",
+   "name": "بيجامة ديزي أبيض وبينك",
+   "img": "images/W-103-1798766224818.jpg",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    "أبيض وبينك"
+   ],
+   "price": null,
+   "isNew": false,
+   "sold": false
+  }
+ ]
+}
