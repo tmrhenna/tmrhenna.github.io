@@ -138,6 +138,9 @@
    "id": "W-101",
    "cat": "women",
    "name": "قميص نوم فلورال بياقة",
+   "imgs": [
+    "images/W-101-1798766221021.jpg"
+   ],
    "img": "images/W-101-1798766221021.jpg",
    "sizes": [
     "S",
@@ -149,11 +152,11 @@
     "بينك فلورال"
    ],
    "price": null,
-   "isNew": false,
-   "sold": false,
-   "imgs": [
-    "images/W-101-1798766221021.jpg"
-   ]
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
+   "isNew": true,
+   "sold": false
   },
   {
    "id": "W-102",
