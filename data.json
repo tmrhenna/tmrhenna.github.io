@@ -6,6 +6,9 @@
    "id": "6789",
    "cat": "girls",
    "name": "طقم اطفالي",
+   "imgs": [
+    "images/6789-1798771681121.jpg"
+   ],
    "img": "images/6789-1798771681121.jpg",
    "sizes": [
     "6",
@@ -15,12 +18,12 @@
    "colors": [
     "Pink T shirt and purple skirt"
    ],
-   "price": 600,
+   "price": null,
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
    "isNew": true,
-   "sold": false,
-   "imgs": [
-    "images/6789-1798771681121.jpg"
-   ]
+   "sold": false
   },
   {
    "id": "5555",
