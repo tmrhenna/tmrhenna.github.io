@@ -52,6 +52,9 @@
    "id": "2201",
    "cat": "kids",
    "name": "ترينج شبابي",
+   "imgs": [
+    "images/2201-1798769520224.jpg"
+   ],
    "img": "images/2201-1798769520224.jpg",
    "sizes": [
     "14",
@@ -61,12 +64,12 @@
    "colors": [
     "ترينج كحلي جديد"
    ],
-   "price": 500,
+   "price": null,
+   "pmode": "ask",
+   "coll": false,
+   "video": null,
    "isNew": true,
-   "sold": false,
-   "imgs": [
-    "images/2201-1798769520224.jpg"
-   ]
+   "sold": false
   },
   {
    "id": "W-104",
