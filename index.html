@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="th-version" content="2027-01-01 v4">
+<meta name="th-version" content="2027-01-01 v5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تمر حنة | Tmr Henna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,6 +95,11 @@ nav a:hover{background:var(--soft)}
 .opt{min-width:44px;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:14px}
 .opt[aria-pressed=true]{border-color:var(--orch);background:color-mix(in srgb,var(--orch) 14%,transparent);font-weight:700}
 .add{margin-top:auto;width:100%}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.cnt{position:absolute;bottom:10px;left:10px;background:rgba(46,22,80,.85);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;direction:ltr}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2e1650;font-size:22px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}.gp{left:8px}.gn{right:8px}
+.ask{display:inline-block;font-weight:800;color:#b45309;text-decoration:none;border:1.5px dashed #f59e0b;border-radius:12px;padding:6px 10px;background:color-mix(in srgb,#f59e0b 10%,transparent)}
+.askp{width:100%;font-size:14px}
 .err{color:#c0392b;font-size:13px;min-height:1em}
 </style>
 <section class="band shop" id="shop"><div class="wrap">
@@ -213,6 +218,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 .adm input,.adm select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .prev{width:120px;aspect-ratio:4/5;border-radius:12px;object-fit:cover;background:var(--soft);display:block;margin-top:8px}
 .msg{font-size:14px;margin-top:10px;min-height:1.2em}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.th{position:relative;width:76px}.th img{width:76px;height:95px;object-fit:cover;border-radius:10px;display:block}.th button{position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#b3261e;color:#fff;font-size:16px;line-height:1}.th span{position:absolute;bottom:4px;right:4px;background:rgba(46,22,80,.85);color:#fff;font-size:11px;padding:1px 6px;border-radius:6px}
 .steps2{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
 </style>
 <div class="adm" id="adm" role="dialog" aria-label="صفحة الإدارة">
@@ -228,16 +234,19 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 
     <div class="box" id="formBox"><h3 id="fTitle">أضيفي منتج جديد</h3>
       <form id="pf" novalidate>
-        <label for="fImg">صورة المنتج</label><input id="fImg" type="file" accept="image/*">
-        <img class="prev" id="fPrev" alt="" hidden>
+        <label for="fImg">صور المنتج (تقدري تختاري كذا صورة مرة واحدة)</label><input id="fImg" type="file" accept="image/*" multiple>
+        <p class="help"><span id="fImgCount"></span> أول صورة هي اللي بتظهر الأول. دوسي × عشان تشيلي صورة.</p>
+        <div class="thumbs" id="fThumbs"></div>
         <div class="f2">
           <div><label for="fName">اسم المنتج</label><input id="fName" placeholder="مثلاً: بيجامة قطن بناتي"></div>
           <div><label for="fCode">الكود</label><input id="fCode" placeholder="مثلاً: 2201"></div>
           <div><label for="fCat">القسم</label><select id="fCat"><option value="kids">أولادي</option><option value="girls">بناتي</option><option value="baby">بيبي</option><option value="women">حريمي</option></select></div>
-          <div><label for="fPrice">السعر بالجنيه (سيبيه فاضي لو على واتساب)</label><input id="fPrice" inputmode="numeric" placeholder="مثلاً: 350"></div>
+          <div><label for="fPrice">السعر بالجنيه</label><input id="fPrice" inputmode="numeric" placeholder="مثلاً: 350"></div>
+          <div><label for="fPmode">عرض السعر على الموقع</label><select id="fPmode"><option value="show">اعرضي السعر</option><option value="hide">ماتظهريش السعر</option><option value="ask">مفاجأة! ابعتيلنا واعرفي سعره</option></select></div>
           <div><label for="fSizes">المقاسات (افصلي بينهم بفاصلة)</label><input id="fSizes" placeholder="2 سنة، 4 سنين، 6 سنين"></div>
           <div><label for="fColors">الألوان (افصلي بينهم بفاصلة)</label><input id="fColors" placeholder="وردي، أبيض"></div>
         </div>
+        <label><input id="fColl" type="checkbox" style="width:auto;min-height:0"> ده كولكشن (مجموعة صور لحاجة واحدة، بيظهر في قسم «كولكشن»)</label>
         <label><input id="fNew" type="checkbox" style="width:auto;min-height:0"> علّمي عليه «جديد»</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
           <button class="btn" type="submit" id="fSubmit">أضيفي المنتج</button>
@@ -283,7 +292,7 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 /* ====== بيانات الموقع: بتتعدل من صفحة الإدارة (افتحي اللينك وفي آخره #admin) ====== */
 const SRC=JSON.parse(document.getElementById('siteData').textContent);
 let DATA=SRC;
-const CATS=[['all','الكل'],['kids','أولادي'],['girls','بناتي'],['baby','بيبي'],['women','حريمي']];
+const CATS=[['all','الكل'],['coll','كولكشن'],['kids','أولادي'],['girls','بناتي'],['baby','بيبي'],['women','حريمي']];
 const CATN=Object.fromEntries(CATS);
 const GOV=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -295,7 +304,11 @@ const pretty=n=>{n=String(n||'').replace(/\D/g,'');if(n.startsWith('20'))n='0'+n
 let cat='all',cart=[],sel={};
 try{cart=JSON.parse(localStorage.getItem('th_cart')||'[]')}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('th_cart',JSON.stringify(cart))}catch(e){}};
-const priceTxt=p=>p.price?p.price+' ج.م':'السعر على واتساب';
+const pm=p=>p.pmode||'show';
+const priceTxt=p=>pm(p)==='hide'?'':pm(p)==='ask'?'مفاجأة! ابعتيلنا واعرفي سعره 🎁':p.price?p.price+' ج.م':'السعر على واتساب';
+const showPrice=p=>pm(p)==='show'&&p.price;
+const imgsOf=p=>Array.isArray(p.imgs)&&p.imgs.length?p.imgs:(p.img?[p.img]:[]);
+const inCat=p=>cat==='all'||(cat==='coll'?!!p.coll:p.cat===cat);
 
 function nums(){
  const w=[DATA.wa1,DATA.wa2].filter(Boolean);
@@ -304,35 +317,36 @@ function nums(){
  $('waLbl').hidden=$('waPick').hidden=w.length<2;
 }
 function chips(){
- const has=new Set(P().map(p=>p.cat));
+ const has=new Set(P().map(p=>p.cat));if(P().some(p=>p.coll))has.add('coll');
  $('chips').innerHTML=CATS.filter(([k])=>k==='all'||has.has(k)).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
- $('pnote').hidden=P().every(p=>p.price);
+ $('pnote').hidden=P().every(p=>p.price||pm(p)!=='show');
 }
 function grid(){
- const list=P().filter(p=>cat==='all'||p.cat===cat);
+ const list=P().filter(inCat);
  if(!list.length){$('grid').innerHTML='<p class="empty">مفيش منتجات في القسم ده دلوقتي.</p>';return}
  $('grid').innerHTML=list.map(p=>{const s=sel[p.id]||{};const one=p.colors.length===1;return `<article class="card${p.sold?' sold':''}">
-  <div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:''}<span class="tag${p.sold?' soldtag':''}">${p.sold?'خلصت':p.isNew?'جديد':esc(CATN[p.cat]||'')}</span></div>
+  <div class="ph">${(()=>{const ims=imgsOf(p);return ims.length>1?`<div class="gal" dir="ltr">${ims.map((u,k)=>`<img src="${u}" alt="${esc(p.name)} ${k+1}" loading="lazy">`).join('')}</div><span class="cnt">1/${ims.length}</span><button class="gnav gp" data-gp="-1" aria-label="الصورة اللي قبلها">‹</button><button class="gnav gn" data-gp="1" aria-label="الصورة اللي بعدها">›</button>`:ims[0]?`<img src="${ims[0]}" alt="${esc(p.name)}" loading="lazy">`:''})()}<span class="tag${p.sold?' soldtag':''}">${p.sold?'خلصت':p.isNew?'جديد':p.coll?'كولكشن · '+imgsOf(p).length+' صورة':esc(CATN[p.cat]||'')}</span></div>
   <div class="bd"><div><h3>${esc(p.name)}</h3><div class="code">كود ${esc(p.id)}</div></div>
-   <div class="price">${esc(priceTxt(p))}</div>
+   ${pm(p)==='hide'?'':pm(p)==='ask'?`<a class="ask" href="#" data-askprice="${esc(p.id)}">${esc(priceTxt(p))}</a>`:`<div class="price">${esc(priceTxt(p))}</div>`}
    ${p.sizes.length?`<div><div class="lbl">المقاس</div><div class="opts">${p.sizes.map(z=>`<button class="opt" data-p="${esc(p.id)}" data-k="size" data-v="${esc(z)}" aria-pressed="${s.size===z||p.sizes.length===1}">${esc(z)}</button>`).join('')}</div></div>`:''}
    ${p.colors.length?`<div><div class="lbl">اللون</div><div class="opts">${p.colors.map(z=>`<button class="opt" data-p="${esc(p.id)}" data-k="color" data-v="${esc(z)}" aria-pressed="${s.color===z||one}">${esc(z)}</button>`).join('')}</div></div>`:''}
    <div class="err" data-e="${esc(p.id)}"></div>
-   <button class="btn add" data-add="${esc(p.id)}"${p.sold?' disabled style="opacity:.5"':''}>${p.sold?'خلصت':'أضيفي للسلة'}</button></div></article>`}).join('');
+   <button class="btn add" data-add="${esc(p.id)}"${p.sold?' disabled style="opacity:.5"':''}>${p.sold?'خلصت':'أضيفي للسلة'}</button>
+   ${p.coll&&imgsOf(p).length>1?`<a class="btn ghost askp" href="#" data-askpic="${esc(p.id)}">اسألي عن الصورة دي على واتساب</a>`:''}</div></article>`}).join('');
 }
 function count(){$('count').textContent=cart.reduce((a,c)=>a+c.q,0)}
 function items(){
  cart=cart.filter(c=>find(c.id));
  if(!cart.length){$('items').innerHTML='<p class="empty">السلة فاضية. اختاري من المنتجات وارجعي هنا.</p>';return}
  let tot=0,all=true;
- const rows=cart.map((c,i)=>{const p=find(c.id);if(p.price)tot+=p.price*c.q;else all=false;return `<div class="it">${p.img?`<img src="${p.img}" alt="">`:'<span></span>'}<div><b>${esc(p.name)}</b><small>كود ${esc(p.id)} · ${esc(c.size)} · ${esc(c.color)}</small><small>${esc(priceTxt(p))}</small></div>
+ const rows=cart.map((c,i)=>{const p=find(c.id);if(showPrice(p))tot+=p.price*c.q;else all=false;const im=imgsOf(p)[0];return `<div class="it">${im?`<img src="${im}" alt="">`:'<span></span>'}<div><b>${esc(p.name)}</b><small>${['كود '+p.id,c.size,c.color].filter(x=>x&&x!=='-').map(esc).join(' · ')}</small><small>${esc(priceTxt(p))}</small></div>
  <div class="qty"><button data-q="${i}" data-d="1" aria-label="زيادة">+</button><span>${c.q}</span><button data-q="${i}" data-d="-1" aria-label="تقليل">−</button></div></div>`}).join('');
  $('items').innerHTML=rows+(tot?`<p style="font-weight:800;margin:12px 0 0">الإجمالي: ${tot} ج.م${all?'':' + منتجات سعرها على واتساب'} <small style="font-weight:400;color:var(--mut)">(من غير الشحن)</small></p>`:'');
 }
 function msg(){
  const pay=(document.querySelector('input[name=pay]:checked')||{}).value||'';
  let t='أهلاً تمر حنة 🌸 عايزة أطلب:\n';
- cart.forEach((c,i)=>{const p=find(c.id);if(p)t+=`${i+1}) ${p.name} - كود ${p.id} - مقاس ${c.size} - لون ${c.color} - عدد ${c.q}${p.price?' - '+p.price*c.q+' ج.م':''}\n`});
+ cart.forEach((c,i)=>{const p=find(c.id);if(p)t+=`${i+1}) ${p.name} - كود ${p.id}${c.size&&c.size!=='-'?' - مقاس '+c.size:''}${c.color&&c.color!=='-'?' - لون '+c.color:''} - عدد ${c.q}${showPrice(p)?' - '+p.price*c.q+' ج.م':''}\n`});
  t+=`\nالاسم: ${$('nm').value.trim()}\nالموبايل: ${$('tel').value.trim()}\nالمحافظة: ${$('gov').value}\nالعنوان: ${$('adr').value.trim()}\nالدفع: ${pay}`;
  if($('nt').value.trim())t+=`\nملاحظات: ${$('nt').value.trim()}`;
  return t;
@@ -354,7 +368,11 @@ renderAll();
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;chips();grid()});
 document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(a){cat=a.dataset.jump;chips();grid()}});
+$('grid').addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const c=g.parentElement.querySelector('.cnt');if(c)c.textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+'/'+g.children.length},true);
 $('grid').addEventListener('click',e=>{
+ const gn=e.target.closest('[data-gp]');if(gn){const g=gn.parentElement.querySelector('.gal');g.scrollBy({left:(+gn.dataset.gp)*g.clientWidth,behavior:'smooth'});return}
+ const ap=e.target.closest('[data-askprice]');if(ap){const p=find(ap.dataset.askprice);ap.href='https://wa.me/'+intl(DATA.wa1)+'?text='+encodeURIComponent('أهلاً تمر حنة 🌸 عايزة أعرف سعر '+p.name+' - كود '+p.id);ap.target='_blank';return}
+ const aq=e.target.closest('[data-askpic]');if(aq){const p=find(aq.dataset.askpic),g=aq.closest('.card').querySelector('.gal');const n=g?Math.round(g.scrollLeft/g.clientWidth)+1:1;aq.href='https://wa.me/'+intl(DATA.wa1)+'?text='+encodeURIComponent('أهلاً تمر حنة 🌸 عايزة أسأل عن '+p.name+' - كود '+p.id+' - صورة رقم '+n);aq.target='_blank';return}
  const o=e.target.closest('.opt');
  if(o){const id=o.dataset.p;sel[id]={...(sel[id]||{}),[o.dataset.k]:o.dataset.v};grid();return}
  const a=e.target.closest('[data-add]');if(!a)return;
@@ -375,7 +393,7 @@ $('openCart').addEventListener('click',()=>open(true));$('closeCart').addEventLi
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 
 /* ====== صفحة الإدارة ====== */
-let editId=null,newImg=null;
+let editId=null,fImgs=[];
 const amsg=(t,bad)=>{$('aMsg').textContent=t;$('aMsg').style.color=bad?'#b3261e':'var(--ok)'};
 const ghCfg=()=>{try{const c=JSON.parse(localStorage.getItem('th_gh')||'null');return c&&c.token&&c.repo?c:null}catch(e){return null}};
 async function gh(path,opt={}){const c=ghCfg();return fetch('https://api.github.com/repos/'+c.repo+(path?'/contents/'+path:''),{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:opt.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}
@@ -388,7 +406,9 @@ const slug=s=>String(s).replace(/[^A-Za-z0-9-]/g,'_')||'p';
 const badge=t=>{$('pubBadge').textContent=t};
 async function doPublish(){
  badge('جاري النشر…');amsg('جاري نشر التعديل على الموقع…');
- for(const p of P())if(p.img&&p.img.startsWith('data:')){const name='images/'+slug(p.id)+'-'+Date.now()+'.jpg';await ghPut(name,p.img.split(',')[1],'صورة: '+p.name);p.img=name}
+ const todo=[];for(const p of P()){p.imgs=imgsOf(p).slice();p.imgs.forEach((u,k)=>{if(u.startsWith('data:'))todo.push([p,k])})}
+ let n=0;for(const [p,k] of todo){n++;badge('جاري رفع الصور '+n+'/'+todo.length);const name='images/'+slug(p.id)+'-'+Date.now()+'-'+k+'.jpg';await ghPut(name,p.imgs[k].split(',')[1],'صورة: '+p.name);p.imgs[k]=name}
+ for(const p of P())p.img=p.imgs[0]||null;badge('جاري النشر…');
  await ghPut('data.json',b64u(JSON.stringify(DATA,null,1)),'تحديث المنتجات');
  try{localStorage.removeItem('th_admin_draft')}catch(e){}
  badge('اتنشر ✓');amsg('اتنشر ✓ هيظهر للناس على الموقع خلال دقيقة أو اتنين.');alist();
@@ -439,30 +459,32 @@ $('uiBack').addEventListener('click',async e=>{
 $('ghOff').addEventListener('click',()=>{try{localStorage.removeItem('th_gh')}catch(e){}ghShow();$('ghMsg').textContent='اتفصل الربط من الجهاز ده.'});
 function alist(){
  $('aCount').textContent=P().length;
- $('aList').innerHTML=P().map((p,i)=>`<div class="row">${p.img?`<img src="${p.img}" alt="">`:'<span class="prev" style="width:64px;margin:0"></span>'}
- <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(CATN[p.cat]||'')} · ${esc(priceTxt(p))}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.join('، ')):''}</small></div>
+ $('aList').innerHTML=P().map((p,i)=>`<div class="row">${imgsOf(p)[0]?`<img src="${imgsOf(p)[0]}" alt="">`:'<span class="prev" style="width:64px;margin:0"></span>'}
+ <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(CATN[p.cat]||'')}${p.coll?' · كولكشن':''} · ${imgsOf(p).length} صورة · ${esc(priceTxt(p)||'من غير سعر')}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.join('، ')):''}</small></div>
  <div class="acts"><button class="sm" data-a="edit" data-i="${i}">تعديل</button><button class="sm${p.sold?' on':''}" data-a="sold" data-i="${i}">${p.sold?'رجّعيه متاح':'علّمي إنه خلص'}</button><button class="sm" data-a="up" data-i="${i}"${i?'':' disabled'}>↑ لفوق</button><button class="sm del" data-a="del" data-i="${i}">امسحي</button></div></div>`).join('');
 }
-function resetForm(){editId=null;newImg=null;$('pf').reset();$('fPrev').hidden=true;$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
+function thumbs(){$('fThumbs').innerHTML=fImgs.map((u,k)=>`<div class="th"><img src="${u}" alt=""><button type="button" data-rm="${k}" aria-label="شيلي الصورة">×</button>${k?'':'<span>الأساسية</span>'}</div>`).join('');$('fImgCount').textContent=fImgs.length?fImgs.length+' صورة':''}
+function resetForm(){editId=null;fImgs=[];$('pf').reset();thumbs();$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
 const split=s=>s.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const W=700,sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
-$('fImg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{newImg=await shrink(f);$('fPrev').src=newImg;$('fPrev').hidden=false}catch(err){$('fErr').textContent='مقدرتش أفتح الصورة دي. جربي صورة JPG أو PNG.'}});
+$('fImg').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('fErr').textContent='';let bad=0;for(const f of fs){$('fImgCount').textContent='بجهّز الصور…';try{fImgs.push(await shrink(f))}catch(err){bad++}}e.target.value='';thumbs();if(bad)$('fErr').textContent=bad+' صورة مااتفتحتش. جربي صور JPG أو PNG.';if(fImgs.length>1)$('fColl').checked=$('fColl').checked||fImgs.length>=3});
+$('fThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;fImgs.splice(+b.dataset.rm,1);thumbs()});
 $('pf').addEventListener('submit',e=>{
  e.preventDefault();
  const name=$('fName').value.trim(),code=$('fCode').value.trim();
  if(!name||!code){$('fErr').textContent='اكتبي اسم المنتج والكود.';return}
  if(P().some(p=>p.id===code&&p.id!==editId)){$('fErr').textContent='الكود ده مستخدم لمنتج تاني.';return}
  const old=editId?find(editId):null;
- if(!newImg&&!old){$('fErr').textContent='اختاري صورة للمنتج.';return}
+ if(!fImgs.length){$('fErr').textContent='اختاري صورة واحدة على الأقل.';return}
  const pr=parseFloat(($('fPrice').value||'').replace(/[^\d.]/g,''));
- const p={id:code,cat:$('fCat').value,name,img:newImg||old.img,sizes:split($('fSizes').value),colors:split($('fColors').value),price:pr>0?pr:null,isNew:$('fNew').checked,sold:old?old.sold:false};
+ const p={id:code,cat:$('fCat').value,name,imgs:fImgs.slice(),img:fImgs[0],sizes:split($('fSizes').value),colors:split($('fColors').value),price:pr>0?pr:null,pmode:$('fPmode').value,coll:$('fColl').checked,isNew:$('fNew').checked,sold:old?old.sold:false};
  if(old){P()[P().indexOf(old)]=p;cart.forEach(c=>{if(c.id===editId)c.id=code})}else P().unshift(p);
  resetForm();changed();
 });
 $('fCancel').addEventListener('click',resetForm);
 $('aList').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,p=P()[i];
- if(b.dataset.a==='edit'){editId=p.id;newImg=null;$('fName').value=p.name;$('fCode').value=p.id;$('fCat').value=p.cat;$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');$('fColors').value=p.colors.join('، ');$('fNew').checked=!!p.isNew;$('fPrev').src=p.img;$('fPrev').hidden=!p.img;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.a==='edit'){editId=p.id;fImgs=imgsOf(p).slice();thumbs();$('fPmode').value=pm(p);$('fColl').checked=!!p.coll;$('fName').value=p.name;$('fCode').value=p.id;$('fCat').value=p.cat;$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');$('fColors').value=p.colors.join('، ');$('fNew').checked=!!p.isNew;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.a==='sold'){p.sold=!p.sold;changed();return}
  if(b.dataset.a==='up'&&i){P().splice(i-1,0,P().splice(i,1)[0]);changed();return}
  if(b.dataset.a==='del'){if(b.dataset.sure){P().splice(i,1);changed()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}
