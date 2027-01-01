@@ -3,32 +3,6 @@
  "wa2": "01555557111",
  "products": [
   {
-   "id": "445",
-   "cat": "girls",
-   "name": "Videos",
-   "imgs": [
-    "images/445-1798826037565-0.jpg"
-   ],
-   "img": "images/445-1798826037565-0.jpg",
-   "sizes": [
-    "14",
-    "15",
-    "16"
-   ],
-   "colors": [
-    "الوان مختلفة"
-   ],
-   "price": null,
-   "pmode": "hide",
-   "coll": true,
-   "video": {
-    "type": "file",
-    "src": "videos/445-1798826041919.mp4"
-   },
-   "isNew": false,
-   "sold": false
-  },
-  {
    "id": "1930-1931",
    "cat": "kids",
    "name": "سوت ميلتون قطن",
