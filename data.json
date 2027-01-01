@@ -162,6 +162,9 @@
    "id": "W-102",
    "cat": "women",
    "name": "بيجامة شورت رمادي مطبوعة",
+   "imgs": [
+    "images/W-102-1798766223087.jpg"
+   ],
    "img": "images/W-102-1798766223087.jpg",
    "sizes": [
     "S",
@@ -173,11 +176,11 @@
     "رمادي فاتح"
    ],
    "price": null,
-   "isNew": false,
-   "sold": false,
-   "imgs": [
-    "images/W-102-1798766223087.jpg"
-   ]
+   "pmode": "ask",
+   "coll": true,
+   "video": null,
+   "isNew": true,
+   "sold": false
   },
   {
    "id": "W-103",
