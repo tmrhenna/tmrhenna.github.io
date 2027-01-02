@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="th-version" content="2027-01-02 v9">
+<meta name="th-version" content="2027-01-02 v10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تمر حنة | Tmr Henna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,8 @@ nav a:hover{background:var(--soft)}
 .opt.sw[aria-pressed=true]{background:var(--c);outline:2.5px solid var(--orch);outline-offset:3px}
 .opt.sw[aria-pressed=true]::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .opt.sw.lt[aria-pressed=true]::after{border-color:#2e1650}
+.opt.out{opacity:.5;cursor:not-allowed;text-decoration:line-through}
+.opt.sw.out{opacity:.55}.opt.sw.out::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#8a1c3a;transform:rotate(45deg);border-radius:2px}
 .rate{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:4px}.rate b{font-weight:800}.rate small{color:var(--mut)}
 .st{direction:ltr;unicode-bidi:isolate;letter-spacing:1px;font-size:16px;line-height:1;background:linear-gradient(90deg,#F0A00E var(--r),#D9CDE6 var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
@@ -289,6 +291,23 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
 .pc[aria-pressed=true] i::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .pc.lt[aria-pressed=true] i::after{border-color:#2e1650}
 .chex{display:flex;gap:8px;align-items:end}.chex .sm{min-height:46px}.adm input[type=color]{padding:4px;height:46px}
+.cbox{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:16px;background:color-mix(in srgb,var(--soft) 40%,transparent)}
+.csel{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
+.cchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--orch);border-radius:999px;padding:3px 4px 3px 4px;padding-inline-start:6px;background:var(--card);font-size:14px}
+.cchip i{width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.cchip .cst{min-height:32px;border:0;border-radius:999px;padding:0 10px;background:#e3f4e8;color:#1c6b36;font-size:13px;font-weight:700}
+.cchip.off{border-color:#e0b4b4;background:#fbf1f1}.cchip.off b{text-decoration:line-through;color:var(--mut)}.cchip.off i{opacity:.45}
+.cchip.off .cst{background:#f6d9d9;color:#8a1c3a}
+.cchip .crm{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);font-size:18px;line-height:1}
+.crow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stats{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.sthd{display:flex;align-items:center;justify-content:space-between;gap:10px}.sthd h4{font-size:17px}
+.stcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.stc{background:var(--soft);border-radius:14px;padding:14px}.stc span{display:block;font-size:13px;color:var(--mut)}.stc b{display:block;font-size:30px;line-height:1.3;color:var(--plum)}
+.stc small{font-size:12px;color:var(--mut)}.stc small.up{color:#1c6b36}.stc small.dn{color:#8a1c3a}
+.sttable{overflow-x:auto;margin-top:12px}.sttable table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+.sttable caption{text-align:start;font-weight:700;margin-bottom:6px}.sttable th,.sttable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start}
+.sttable thead th{background:var(--soft);font-weight:700}
 .qm{width:64px;height:80px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:40px;color:var(--orch);font-family:Georgia,serif}
 .steps2{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
 </style>
@@ -324,11 +343,15 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
           <div><label for="fRateN">عدد العملاء اللي قيّموه (اختياري)</label><input id="fRateN" inputmode="numeric" placeholder="مثلاً: 12"></div>
         </div>
         <p class="help">حطي التقييم اللي وصلك فعلاً من العملاء، عشان الناس تثق في الموقع.</p>
-        <div class="lbl2">ألوان الموديل: دوسي على الدواير اللي الموديل متوفر بيها، ومش محتاجة تصوري كل لون</div>
+        <div class="cbox">
+        <div class="lbl2" style="margin-top:0">ألوان الموديل: دوسي على الدواير اللي الموديل متوفر بيها، ومش محتاجة تصوري كل لون</div>
+        <div class="csel" id="fCSel" aria-live="polite"></div>
+        <div class="crow"><button class="sm" type="button" id="fCAll">كل الألوان متاحة</button><button class="sm del" type="button" id="fCClr">شيلي كل الألوان</button></div>
+        <label for="fCFind">دوري على لون</label><input id="fCFind" placeholder="اكتبي أول حروف اللون، ودوسي Enter عشان تختاريه" autocomplete="off">
         <div class="pal" id="fPal"></div>
         <div class="f2"><div><label for="fCName">لون مش موجود؟ اكتبي اسمه</label><input id="fCName" placeholder="مثلاً: سماوي غامق"></div>
           <div class="chex"><div style="flex:1"><label for="fCHex">واختاري درجته</label><input id="fCHex" type="color" value="#7fb8e6"></div><button class="sm" type="button" id="fCAdd">ضيفي اللون</button></div></div>
-        <p class="help">الألوان المختارة: <b id="fCSel">مفيش</b></p>
+        <p class="help">اللون اللي خلص بيفضل ظاهر للعميلات بس عليه علامة «خلص»، ومايتختارش.</p></div>
         <label><input id="fColl" type="checkbox" style="width:auto;min-height:0"> ده كولكشن (مجموعة صور لحاجة واحدة، بيظهر في قسم «كولكشن»)</label>
         <label><input id="fNew" type="checkbox" style="width:auto;min-height:0"> علّمي عليه «جديد»</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
@@ -354,9 +377,15 @@ form input,form select,form textarea{width:100%;min-height:46px;border:1.5px sol
       <ol class="steps2"><li>ادخلي على <b dir="ltr">goatcounter.com</b> ودوسي <b>Sign up</b>، واعملي حساب ببلاش.</li>
         <li>في خانة <b>Code</b> اختاري اسم للعداد بحروف إنجليزي، مثلاً <b dir="ltr">tmrhenna</b>.</li>
         <li>اكتبي نفس الاسم هنا تحت، ودوسي «احفظي».</li></ol>
-      <div class="f2"><div><label for="gcCode">اسم العداد</label><input id="gcCode" dir="ltr" placeholder="tmrhenna" autocomplete="off"></div></div>
+      <ol class="steps2" start="4"><li>عشان الأرقام تظهر هنا في الصفحة دي: في GoatCounter ادخلي <b>Settings</b> ثم <b>API</b> ثم <b>New API key</b>، وعلّمي على <b>Read statistics</b> بس، وانسخي المفتاح وحطيه في الخانة التانية.</li></ol>
+      <div class="f2"><div><label for="gcCode">اسم العداد</label><input id="gcCode" dir="ltr" placeholder="tmrhenna" autocomplete="off"></div>
+        <div><label for="gcKey">مفتاح قراءة الأرقام (API key)</label><input id="gcKey" dir="ltr" type="password" autocomplete="off" placeholder="بيتحفظ على الجهاز ده بس"></div></div>
+      <p class="help"><span id="gcKeyState" style="color:var(--ok)"></span> <button class="sm del" type="button" id="gcKeyDel" hidden>امسحي المفتاح من الجهاز ده</button> المفتاح ده زي كود GitHub: ماتبعتيهوش لحد.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="gcSave">احفظي</button><a class="btn ghost" id="gcOpen" href="#" target="_blank" rel="noopener" hidden>افتحي لوحة الأرقام ↗</a></div>
-      <p class="help"><b>تقري الأرقام إزاي:</b> الزيارات بتظهر في الرسم اللي فوق. <b dir="ltr">order-whatsapp</b> عدد الأوردرات اللي اتبعتت، و<b dir="ltr">ask-price</b> الأسئلة عن الأسعار، و<b dir="ltr">review-whatsapp</b> الآراء. عشان تشوفي أرقام شهر معين، اختاري التاريخ من فوق. الأوردرات المحسوبة هي الرسايل اللي اتفتحت على واتساب، حتى لو العميلة ماكملتش.</p>
+      <div class="stats"><div class="sthd"><h4>أرقام الموقع</h4><button class="sm" type="button" id="stLoad">حدّثي الأرقام</button></div>
+        <p class="help" id="stState" aria-live="polite"></p>
+        <div class="stcards" id="stCards"></div><div class="sttable" id="stTable"></div></div>
+      <p class="help"><b>في لوحة GoatCounter نفسها:</b> الزيارات بتظهر في الرسم اللي فوق. <b dir="ltr">order-whatsapp</b> عدد الأوردرات اللي اتبعتت، و<b dir="ltr">ask-price</b> الأسئلة عن الأسعار، و<b dir="ltr">review-whatsapp</b> الآراء. عشان تشوفي أرقام شهر معين، اختاري التاريخ من فوق. الأوردرات المحسوبة هي الرسايل اللي اتفتحت على واتساب، حتى لو العميلة ماكملتش.</p>
       <p class="msg" id="gcMsg"></p></div>
 
     <div class="box" id="ghBox"><h3>ربط الموقع بـ GitHub (مرة واحدة)</h3>
@@ -433,6 +462,8 @@ const cName=z=>String(z||'').split('|')[0].trim();
 const cHex=z=>{const m=String(z||'').match(/\|\s*(#[0-9a-fA-F]{6})/);return m?m[1]:COLM[nrm(cName(z))]||null};
 const isLight=h=>{const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>215};
 const stars=(r,n)=>`<div class="rate" aria-label="تقييم ${r} من 5${n?'، '+n+' تقييم':''}"><span class="st" style="--r:${Math.max(0,Math.min(5,r))*20}%" aria-hidden="true">★★★★★</span><b>${r}</b>${n?`<small>(${n} تقييم)</small>`:''}</div>`;
+const outOf=p=>new Set((p.soldColors||[]).map(z=>nrm(cName(z))));
+const availOf=p=>{const o=outOf(p);return p.colors.filter(z=>!o.has(nrm(cName(z))))};
 const RV=()=>Array.isArray(DATA.reviews)?DATA.reviews:(DATA.reviews=[]);
 /* عداد الزوار والأوردرات (GoatCounter) */
 let gcOn=false;
@@ -462,12 +493,12 @@ function grid(){
   $('grid').innerHTML=(kids.length?'<h3 class="grp">كولكشن أطفال</h3>'+kids.map(card).join(''):'')+(wom.length?'<h3 class="grp">كولكشن حريمي</h3>'+wom.map(card).join(''):'');return}
  $('grid').innerHTML=list.map(card).join('');
 }
-function card(p){const s=sel[p.id]||{};const one=p.colors.length===1;return `<article class="card${p.sold?' sold':''}">
+function card(p){const s=sel[p.id]||{};const av=availOf(p),oo=outOf(p);const one=av.length===1&&p.colors.length>0;return `<article class="card${p.sold?' sold':''}">
   <div class="ph">${(()=>{const ims=imgsOf(p);const vs=vidSlide(p,ims[0]);const n=ims.length+(vs?1:0);return n>1?`<div class="gal" dir="ltr">${ims.map((u,k)=>`<img src="${u}" alt="${esc(p.name)} ${k+1}" loading="lazy">`).join('')}${vs}</div><span class="cnt">1/${n}</span><button class="gnav gp" data-gp="-1" aria-label="الصورة اللي قبلها">‹</button><button class="gnav gn" data-gp="1" aria-label="الصورة اللي بعدها">›</button>`:vs?vs:ims[0]?`<img src="${ims[0]}" alt="${esc(p.name)}" loading="lazy">`:''})()}${p.video?'<span class="vbadge">▶ فيديو</span>':''}<span class="tag${p.sold?' soldtag':''}">${p.sold?'خلصت':p.isNew?'جديد':p.coll?'كولكشن · '+imgsOf(p).length+' صورة':esc(catLbl(p))}</span></div>
   <div class="bd"><div><h3>${esc(p.name)}</h3><div class="code">كود ${esc(p.id)}</div>${p.rating?stars(p.rating,p.ratingN):''}</div>
    ${pm(p)==='hide'?'':pm(p)==='ask'?`<a class="ask" href="#" data-askprice="${esc(p.id)}">${esc(priceTxt(p))}</a>`:`<div class="price">${esc(priceTxt(p))}</div>`}
    ${p.sizes.length?`<div><div class="lbl">المقاس</div><div class="opts">${p.sizes.map(z=>`<button class="opt" data-p="${esc(p.id)}" data-k="size" data-v="${esc(z)}" aria-pressed="${s.size===z||p.sizes.length===1}">${esc(z)}</button>`).join('')}</div></div>`:''}
-   ${p.colors.length?`<div><div class="lbl">اللون${s.color||one?`: <b class="cn">${esc(cName(s.color||p.colors[0]))}</b>`:` <span class="cn">(${p.colors.length} ${p.colors.length>2&&p.colors.length<11?'ألوان':'لون'})</span>`}</div><div class="opts">${p.colors.map(z=>{const h=cHex(z),on=s.color===z||one;return h?`<button class="opt sw${isLight(h)?' lt':''}" style="--c:${h}" data-p="${esc(p.id)}" data-k="color" data-v="${esc(z)}" aria-pressed="${on}" aria-label="${esc(cName(z))}" title="${esc(cName(z))}"></button>`:`<button class="opt" data-p="${esc(p.id)}" data-k="color" data-v="${esc(z)}" aria-pressed="${on}">${esc(cName(z))}</button>`}).join('')}</div></div>`:''}
+   ${p.colors.length?`<div><div class="lbl">اللون${s.color||one?`: <b class="cn">${esc(cName(s.color||av[0]))}</b>`:av.length?` <span class="cn">(${av.length} ${av.length>2&&av.length<11?'ألوان متاحة':'لون متاح'})</span>`:` <span class="cn">(الألوان خلصت)</span>`}</div><div class="opts">${p.colors.map(z=>{const h=cHex(z),out=oo.has(nrm(cName(z))),on=!out&&(s.color===z||(one&&av[0]===z));const nm=esc(cName(z))+(out?' (خلص)':'');const at=`data-p="${esc(p.id)}" data-k="color" data-v="${esc(z)}" aria-pressed="${on}"${out?' disabled':''}`;return h?`<button class="opt sw${isLight(h)?' lt':''}${out?' out':''}" style="--c:${h}" ${at} aria-label="${nm}" title="${nm}"></button>`:`<button class="opt${out?' out':''}" ${at}>${nm}</button>`}).join('')}</div></div>`:''}
    <div class="err" data-e="${esc(p.id)}"></div>
    <button class="btn add" data-add="${esc(p.id)}"${p.sold?' disabled style="opacity:.5"':''}>${p.sold?'خلصت':'أضيفي للسلة'}</button>
    ${p.coll&&imgsOf(p).length>1?`<a class="btn ghost askp" href="#" data-askpic="${esc(p.id)}">اسألي عن الصورة دي على واتساب</a>`:''}</div></article>`}
@@ -519,8 +550,8 @@ $('grid').addEventListener('click',e=>{
  const a=e.target.closest('[data-add]');if(!a)return;
  const p=find(a.dataset.add);if(!p||p.sold)return;const s=sel[p.id]||{};
  const size=s.size||(p.sizes.length===1?p.sizes[0]:p.sizes.length?null:'-');
- const color=s.color||(p.colors.length===1?p.colors[0]:p.colors.length?null:'-');
- if(!size||!color){a.parentElement.querySelector('.err').textContent='اختاري المقاس واللون الأول.';return}
+ const av=availOf(p);const color=(s.color&&av.includes(s.color)?s.color:null)||(av.length===1?av[0]:p.colors.length?null:'-');
+ if(!size||!color){a.parentElement.querySelector('.err').textContent=p.colors.length&&!av.length?'الألوان دي خلصت. اسألينا على واتساب.':'اختاري المقاس واللون الأول.';return}
  const ex=cart.find(c=>c.id===p.id&&c.size===size&&c.color===color);
  ex?ex.q++:cart.push({id:p.id,size,color,q:1});
  save();count();a.textContent='اتضافت للسلة ✓';setTimeout(()=>{a.textContent='أضيفي للسلة'},1400);
@@ -553,7 +584,7 @@ $('lb').addEventListener('click',e=>{if(e.target.id!=='lbImg')lbClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)lbClose()});
 
 /* ====== صفحة الإدارة ====== */
-let editId=null,fImgs=[],fVideo=null,fCols=[];
+let editId=null,fImgs=[],fVideo=null,fCols=[],fOut=[];
 const amsg=(t,bad)=>{$('aMsg').textContent=t;$('aMsg').style.color=bad?'#b3261e':'var(--ok)'};
 const ghCfg=()=>{try{const c=JSON.parse(localStorage.getItem('th_gh')||'null');return c&&c.token&&c.repo?c:null}catch(e){return null}};
 async function gh(path,opt={}){const c=ghCfg();return fetch('https://api.github.com/repos/'+c.repo+(path?'/contents/'+path:''),{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:opt.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}
@@ -623,17 +654,20 @@ $('ghOff').addEventListener('click',()=>{try{localStorage.removeItem('th_gh')}ca
 function alist(){
  $('aCount').textContent=P().length;
  $('aList').innerHTML=P().map((p,i)=>`<div class="row">${imgsOf(p)[0]?`<img src="${imgsOf(p)[0]}" alt="">`:'<span class="prev" style="width:64px;margin:0"></span>'}
- <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(catLbl(p))}${p.coll?' · كولكشن':''} · ${imgsOf(p).length} صورة${p.video?' + فيديو':''} · ${esc(priceTxt(p)||'من غير سعر')}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.map(cName).join('، ')):''}${p.rating?' | ★ '+p.rating:''}</small></div>
+ <div><b>${esc(p.name)}</b><small style="display:block;color:var(--mut)">كود ${esc(p.id)} · ${esc(catLbl(p))}${p.coll?' · كولكشن':''} · ${imgsOf(p).length} صورة${p.video?' + فيديو':''} · ${esc(priceTxt(p)||'من غير سعر')}</small><small style="display:block;color:var(--mut)">${esc(p.sizes.join('، '))}${p.colors.length?' | '+esc(p.colors.map(z=>cName(z)+(outOf(p).has(nrm(cName(z)))?' (خلص)':'')).join('، ')):''}${p.rating?' | ★ '+p.rating:''}</small></div>
  <div class="acts"><button class="sm" data-a="edit" data-i="${i}">تعديل</button><button class="sm${p.sold?' on':''}" data-a="sold" data-i="${i}">${p.sold?'رجّعيه متاح':'علّمي إنه خلص'}</button><button class="sm" data-a="up" data-i="${i}"${i?'':' disabled'}>↑ لفوق</button><button class="sm del" data-a="del" data-i="${i}">امسحي</button></div></div>`).join('');
  rlist();
 }
 function rlist(){$('rCount').textContent=RV().length;$('rList').innerHTML=RV().map((r,i)=>`<div class="row">${r.kind==='img'?`<img src="${esc(r.img)}" alt="">`:'<span class="qm" aria-hidden="true">”</span>'}<div><b>${esc(r.name||'من غير اسم')}</b><small style="display:block;color:var(--mut)">${r.kind==='img'?'سكرين شوت':'★'.repeat(r.stars||5)+' · '+esc(String(r.text||'').slice(0,110))}</small></div><div class="acts"><button class="sm" data-r="up" data-i="${i}"${i?'':' disabled'}>↑ لفوق</button><button class="sm del" data-r="del" data-i="${i}">امسحي</button></div></div>`).join('')||'<p class="help">لسه مفيش آراء. ضيفي أول رأي من فوق.</p>'}
 function pal(){const sel=new Set(fCols.map(z=>nrm(cName(z))));const extra=fCols.filter(z=>!COLM[nrm(cName(z))]||String(z).includes('|'));
  $('fPal').innerHTML=COLS.map(([n,h])=>`<button type="button" class="pc${isLight(h)?' lt':''}" style="--c:${h}" data-col="${esc(n)}" aria-pressed="${sel.has(nrm(n))}"><i></i><span>${esc(n)}</span></button>`).join('')+extra.filter(z=>!COLS.some(([n])=>nrm(n)===nrm(cName(z))&&!String(z).includes('|'))).map(z=>{const h=cHex(z)||'#ffffff';return `<button type="button" class="pc${isLight(h)?' lt':''}" style="--c:${h}" data-col="${esc(z)}" aria-pressed="true"><i></i><span>${esc(cName(z))}</span></button>`}).join('');
- $('fCSel').textContent=fCols.length?fCols.map(cName).join('، '):'مفيش (المنتج هيظهر من غير اختيار لون)'}
+ const O=new Set(fOut.map(nrm));
+ $('fCSel').innerHTML=fCols.length?fCols.map(z=>{const h=cHex(z)||'#fff',o=O.has(nrm(cName(z)));return `<span class="cchip${o?' off':''}"><i style="--c:${h}"></i><b>${esc(cName(z))}</b><button type="button" class="cst" data-out="${esc(cName(z))}" aria-pressed="${!o}" aria-label="${esc(cName(z))}: ${o?'خلص، دوسي عشان ترجّعيه متاح':'متاح، دوسي لو خلص'}">${o?'خلص':'متاح ✓'}</button><button type="button" class="crm" data-rmc="${esc(z)}" aria-label="شيلي ${esc(cName(z))}">×</button></span>`}).join(''):'<span class="help" style="margin:0">لسه مااخترتيش ألوان. المنتج هيظهر من غير اختيار لون.</span>';
+ filterPal()}
+const filterPal=()=>{const q=nrm($('fCFind').value);$('fPal').querySelectorAll('.pc').forEach(b=>{b.hidden=!!q&&!nrm(b.textContent).includes(q)})}
 function thumbs(){$('fThumbs').innerHTML=fImgs.map((u,k)=>`<div class="th"><img src="${u}" alt=""><button type="button" data-rm="${k}" aria-label="شيلي الصورة">×</button>${k?'':'<span>الأساسية</span>'}</div>`).join('');$('fImgCount').textContent=fImgs.length?fImgs.length+' صورة':''}
 function vidInfo(){const v=fVideo;$('fVidInfo').textContent=!v?'':v.type==='file'?'فيديو مرفوع من الجهاز'+(v.size?' ('+(v.size/1048576).toFixed(1)+' ميجا)':'')+' ✓':v.type==='yt'?'فيديو يوتيوب ✓':v.type==='fb'?'فيديو فيسبوك ✓':'لينك فيديو ✓';$('fVidRm').hidden=!v}
-function resetForm(){editId=null;fImgs=[];fVideo=null;fCols=[];$('pf').reset();thumbs();vidInfo();pal();$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
+function resetForm(){editId=null;fImgs=[];fVideo=null;fCols=[];fOut=[];$('pf').reset();thumbs();vidInfo();pal();$('fTitle').textContent='أضيفي منتج جديد';$('fSubmit').textContent='أضيفي المنتج';$('fCancel').hidden=true;$('fErr').textContent=''}
 const split=s=>s.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
 function shrink(file,W=700,Q=.8){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const sc=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',Q))};im.src=r.result};r.readAsDataURL(file)})}
 $('fImg').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('fErr').textContent='';let bad=0;for(const f of fs){$('fImgCount').textContent='بجهّز الصور…';try{fImgs.push(await shrink(f))}catch(err){bad++}}e.target.value='';thumbs();if(bad)$('fErr').textContent=bad+' صورة مااتفتحتش. جربي صور JPG أو PNG.';if(fImgs.length>1)$('fColl').checked=$('fColl').checked||fImgs.length>=3});
@@ -651,41 +685,72 @@ $('pf').addEventListener('submit',e=>{
  if(!fImgs.length){$('fErr').textContent='اختاري صورة واحدة على الأقل.';return}
  const fc=[...document.querySelectorAll('#fCats input:checked')].map(x=>x.value);if(!fc.length){$('fErr').textContent='اختاري قسم واحد على الأقل.';return}
  const pr=parseFloat(($('fPrice').value||'').replace(/[^\d.]/g,''));
- const p={id:code,cat:fc[0],cats:fc,name,imgs:fImgs.slice(),img:fImgs[0],sizes:split($('fSizes').value),colors:fCols.slice(),rating:parseFloat($('fRate').value)||null,ratingN:parseInt(($('fRateN').value||'').replace(/\D/g,''))||null,price:pr>0?pr:null,pmode:$('fPmode').value,coll:$('fColl').checked,video:(()=>{const l=vidFromLink($('fVidLink').value);return l||(fVideo&&fVideo.type==='file'?{type:'file',src:fVideo.src}:fVideo)||null})(),isNew:$('fNew').checked,sold:old?old.sold:false};
+ const p={id:code,cat:fc[0],cats:fc,name,imgs:fImgs.slice(),img:fImgs[0],sizes:split($('fSizes').value),colors:fCols.slice(),soldColors:fOut.filter(n=>fCols.some(z=>nrm(cName(z))===nrm(n))),rating:parseFloat($('fRate').value)||null,ratingN:parseInt(($('fRateN').value||'').replace(/\D/g,''))||null,price:pr>0?pr:null,pmode:$('fPmode').value,coll:$('fColl').checked,video:(()=>{const l=vidFromLink($('fVidLink').value);return l||(fVideo&&fVideo.type==='file'?{type:'file',src:fVideo.src}:fVideo)||null})(),isNew:$('fNew').checked,sold:old?old.sold:false};
  if(old){P()[P().indexOf(old)]=p;cart.forEach(c=>{if(c.id===editId)c.id=code})}else P().unshift(p);
  resetForm();changed();
 });
 $('fCancel').addEventListener('click',resetForm);
 $('aList').addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,p=P()[i];
- if(b.dataset.a==='edit'){editId=p.id;fImgs=imgsOf(p).slice();thumbs();fVideo=p.video?{...p.video}:null;$('fVidLink').value=p.video&&p.video.type!=='file'?(p.video.url||('https://youtu.be/'+p.video.id)):'';vidInfo();$('fPmode').value=pm(p);$('fColl').checked=!!p.coll;$('fName').value=p.name;$('fCode').value=p.id;{const c=catsOf(p);document.querySelectorAll('#fCats input').forEach(x=>{x.checked=c.includes(x.value)})}$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');fCols=p.colors.slice();pal();$('fRate').value=p.rating?String(p.rating):'';$('fRateN').value=p.ratingN||'';$('fNew').checked=!!p.isNew;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.a==='edit'){editId=p.id;fImgs=imgsOf(p).slice();thumbs();fVideo=p.video?{...p.video}:null;$('fVidLink').value=p.video&&p.video.type!=='file'?(p.video.url||('https://youtu.be/'+p.video.id)):'';vidInfo();$('fPmode').value=pm(p);$('fColl').checked=!!p.coll;$('fName').value=p.name;$('fCode').value=p.id;{const c=catsOf(p);document.querySelectorAll('#fCats input').forEach(x=>{x.checked=c.includes(x.value)})}$('fPrice').value=p.price||'';$('fSizes').value=p.sizes.join('، ');fCols=p.colors.slice();fOut=(p.soldColors||[]).map(cName);pal();$('fRate').value=p.rating?String(p.rating):'';$('fRateN').value=p.ratingN||'';$('fNew').checked=!!p.isNew;$('fTitle').textContent='تعديل: '+p.name;$('fSubmit').textContent='احفظي التعديل';$('fCancel').hidden=false;$('formBox').scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.a==='sold'){p.sold=!p.sold;changed();return}
  if(b.dataset.a==='up'&&i){P().splice(i-1,0,P().splice(i,1)[0]);changed();return}
  if(b.dataset.a==='del'){if(b.dataset.sure){P().splice(i,1);changed()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}
 });
 for(const k of ['w1','w2','w3','w4'])$(k).addEventListener('change',()=>{DATA.wa1=$('w1').value.trim()||DATA.wa1;DATA.wa2=$('w2').value.trim();DATA.call=$('w3').value.trim()||DATA.call;DATA.instapay=$('w4').value.trim()||DATA.instapay;changed()});
-$('fPal').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col,k=fCols.findIndex(z=>z===v||nrm(cName(z))===nrm(cName(v)));k>=0?fCols.splice(k,1):fCols.push(v);pal()});
+$('fPal').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(!b)return;const v=b.dataset.col,k=fCols.findIndex(z=>z===v||nrm(cName(z))===nrm(cName(v)));if(k>=0){fCols.splice(k,1);fOut=fOut.filter(x=>nrm(x)!==nrm(cName(v)))}else fCols.push(v);pal()});
+$('fCFind').addEventListener('input',filterPal);
+$('fCFind').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=[...$('fPal').querySelectorAll('.pc')].find(x=>!x.hidden);if(b){b.click();$('fCFind').value='';filterPal()}}});
+$('fCSel').addEventListener('click',e=>{const o=e.target.closest('[data-out]');if(o){const n=o.dataset.out,k=fOut.findIndex(x=>nrm(x)===nrm(n));k>=0?fOut.splice(k,1):fOut.push(n);pal();return}
+ const r=e.target.closest('[data-rmc]');if(r){const v=r.dataset.rmc;fCols=fCols.filter(z=>z!==v);fOut=fOut.filter(x=>nrm(x)!==nrm(cName(v)));pal()}});
+$('fCAll').addEventListener('click',()=>{fOut=[];pal()});
+$('fCClr').addEventListener('click',()=>{fCols=[];fOut=[];pal()});
 $('fCAdd').addEventListener('click',()=>{const n=$('fCName').value.trim().replace(/[|،,]/g,' ');if(!n){$('fErr').textContent='اكتبي اسم اللون الأول.';$('fCName').focus();return}$('fErr').textContent='';const z=n+'|'+$('fCHex').value.toUpperCase();fCols=fCols.filter(x=>nrm(cName(x))!==nrm(n));fCols.push(z);$('fCName').value='';pal()});
 $('rAdd').addEventListener('click',()=>{const t=$('rText').value.trim();if(!t){$('rErr').textContent='اكتبي الرأي الأول.';$('rText').focus();return}$('rErr').textContent='';RV().unshift({id:Date.now(),kind:'text',name:$('rName').value.trim(),stars:+$('rStars').value||5,text:t});$('rText').value='';$('rName').value='';changed()});
 $('rImg').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('rErr').textContent='بجهّز الصور…';let bad=0,n=0;for(const f of fs){try{RV().unshift({id:Date.now()+n++,kind:'img',name:$('rName').value.trim(),img:await shrink(f,900,.85)})}catch(err){bad++}}e.target.value='';$('rErr').textContent=bad?bad+' صورة مااتفتحتش.':'';changed()});
 $('rList').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.i;
  if(b.dataset.r==='up'&&i){RV().splice(i-1,0,RV().splice(i,1)[0]);changed();return}
  if(b.dataset.r==='del'){if(b.dataset.sure){RV().splice(i,1);changed()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}});
+/* أرقام الموقع لكل شهر: بتظهر في صفحة الإدارة بس */
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const gcKey=()=>{try{return localStorage.getItem('th_gc_key')||''}catch(e){return ''}};
+const pad=n=>String(n).padStart(2,'0');
+async function gcMonth(y,m){const last=new Date(y,m+1,0).getDate();
+ const r=await fetch('https://'+DATA.gc+'.goatcounter.com/api/v0/stats/hits?start='+y+'-'+pad(m+1)+'-01&end='+y+'-'+pad(m+1)+'-'+pad(last)+'&limit=100',{cache:'no-store',headers:{Authorization:'Bearer '+gcKey(),'Content-Type':'application/json'}});
+ if(!r.ok)throw r.status;const j=await r.json();const o={views:0,order:0,copy:0,ask:0,rev:0};
+ for(const h of (j.hits||[])){const c=+(h.count??h.count_unique??0)||0,pt=String(h.path||'').replace(/^\//,'');
+  if(h.event||/^(order-|ask-|review-)/.test(pt)){if(pt==='order-whatsapp')o.order+=c;else if(pt==='order-copy')o.copy+=c;else if(pt==='ask-price')o.ask+=c;else if(pt==='review-whatsapp')o.rev+=c}else o.views+=c}
+ return o}
+let stBusy=false;
+async function stLoad(){const st=$('stState');
+ if(!DATA.gc){st.textContent='اكتبي اسم العداد الأول.';$('stCards').innerHTML=$('stTable').innerHTML='';return}
+ if(!gcKey()){st.textContent='حطي مفتاح قراءة الأرقام عشان الأرقام تظهر هنا.';$('stCards').innerHTML=$('stTable').innerHTML='';return}
+ if(stBusy)return;stBusy=true;st.textContent='بجيب الأرقام…';
+ try{const now=new Date(),rows=[];for(let k=0;k<6;k++){const d=new Date(now.getFullYear(),now.getMonth()-k,1);rows.push({y:d.getFullYear(),m:d.getMonth(),...(await gcMonth(d.getFullYear(),d.getMonth()))})}
+  const c=rows[0],pv=rows[1];const dl=b=>`<small>الشهر اللي فات: ${b.toLocaleString('en-US')}</small>`;
+  $('stCards').innerHTML=`<div class="stc"><span>الزيارات</span><b>${c.views.toLocaleString('en-US')}</b>${dl(pv.views)}</div><div class="stc"><span>أوردرات اتبعتت على واتساب</span><b>${c.order.toLocaleString('en-US')}</b>${dl(pv.order)}</div><div class="stc"><span>أسئلة عن الأسعار</span><b>${c.ask.toLocaleString('en-US')}</b>${dl(pv.ask)}</div><div class="stc"><span>آراء اتبعتت</span><b>${c.rev.toLocaleString('en-US')}</b>${dl(pv.rev)}</div>`;
+  $('stTable').innerHTML=`<table><caption>آخر 6 شهور</caption><thead><tr><th scope="col">الشهر</th><th scope="col">الزيارات</th><th scope="col">أوردرات واتساب</th><th scope="col">أوردرات منسوخة</th><th scope="col">نسبة الطلب</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${MON[r.m]} ${r.y}</th><td>${r.views.toLocaleString('en-US')}</td><td>${r.order.toLocaleString('en-US')}</td><td>${r.copy.toLocaleString('en-US')}</td><td>${r.views?((r.order+r.copy)/r.views*100).toFixed(1)+'%':'—'}</td></tr>`).join('')}</tbody></table>`;
+  st.textContent='أرقام شهر '+MON[c.m]+' '+c.y+' لحد النهارده. آخر تحديث '+now.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+'.';
+ }catch(s){$('stCards').innerHTML=$('stTable').innerHTML='';st.textContent=s===401||s===403?'مفتاح قراءة الأرقام غلط أو مالوش صلاحية «Read statistics». اعملي مفتاح جديد.':s===404?'اسم العداد غلط. اتأكدي منه.':typeof s==='number'?'حصلت مشكلة ('+s+'). جربي تاني بعد شوية.':'مقدرتش أجيب الأرقام من هنا دلوقتي. جربي تاني، أو افتحي لوحة الأرقام من الزرار.'}
+ stBusy=false}
+$('stLoad').addEventListener('click',stLoad);
+$('gcKeyDel').addEventListener('click',()=>{try{localStorage.removeItem('th_gc_key')}catch(e){}keyShow();stLoad()});
+const keyShow=()=>{const k=!!gcKey();$('gcKeyState').textContent=k?'المفتاح محفوظ على الجهاز ده ✓':'';$('gcKeyDel').hidden=!k};
 const gcLink=()=>{const c=DATA.gc;$('gcOpen').hidden=!c;if(c)$('gcOpen').href='https://'+c+'.goatcounter.com'};
-$('gcSave').addEventListener('click',()=>{let v=$('gcCode').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'').replace(/\/.*$/,'');
+$('gcSave').addEventListener('click',()=>{const key=$('gcKey').value.trim();if(key){try{localStorage.setItem('th_gc_key',key)}catch(e){}$('gcKey').value='';keyShow()}let v=$('gcCode').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'').replace(/\/.*$/,'');
  if(v&&!/^[a-z0-9-]{2,60}$/.test(v)){$('gcMsg').style.color='#b3261e';$('gcMsg').textContent='الاسم لازم يكون حروف إنجليزي صغيرة وأرقام بس، زي tmrhenna.';return}
- DATA.gc=v||null;$('gcCode').value=v;gcLink();$('gcMsg').style.color='var(--ok)';$('gcMsg').textContent=v?'اتحفظ ✓ العداد هيشتغل بعد ما التعديل يتنشر.':'اتشال العداد.';changed()});
+ DATA.gc=v||null;$('gcCode').value=v;gcLink();$('gcMsg').style.color='var(--ok)';$('gcMsg').textContent=v?'اتحفظ ✓ العداد هيشتغل بعد ما التعديل يتنشر.':'اتشال العداد.';changed();stLoad()});
 $('aSave').addEventListener('click',()=>{
  const html=document.documentElement.cloneNode(true);
  html.querySelector('#siteData').textContent=JSON.stringify(DATA).replace(/</g,'\\u003c');
  html.querySelector('body').className='';html.querySelector('#adm').classList.remove('on');
- for(const id of ['grid','chips','items','fNums','waPick','aList','gov','rgrid','rsum','rList','fPal'])html.querySelector('#'+id).innerHTML='';
+ for(const id of ['grid','chips','items','fNums','waPick','aList','gov','rgrid','rsum','rList','fPal','fCSel','stCards','stTable'])html.querySelector('#'+id).innerHTML='';
  html.querySelector('#aMsg').textContent='';
  const blob=new Blob(['<!DOCTYPE html>\n'+html.outerHTML],{type:'text/html'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();
  amsg('اتنزلت نسخة احتياطية من الموقع على جهازك.');
 });
-const adm=v=>{$('adm').classList.toggle('on',v);if(v){$('w1').value=DATA.wa1||'';$('w2').value=DATA.wa2||'';$('w3').value=DATA.call||'01555557111';$('w4').value=DATA.instapay||'01025553311';alist();pal();ghShow();$('uiVer').textContent=myVer;$('gcCode').value=DATA.gc||'';gcLink()}};
+const adm=v=>{$('adm').classList.toggle('on',v);if(v){$('w1').value=DATA.wa1||'';$('w2').value=DATA.wa2||'';$('w3').value=DATA.call||'01555557111';$('w4').value=DATA.instapay||'01025553311';alist();pal();ghShow();$('uiVer').textContent=myVer;$('gcCode').value=DATA.gc||'';gcLink();keyShow();stLoad()}};
 const route=()=>adm(location.hash==='#admin');
 window.addEventListener('hashchange',route);route();
 $('aClose').addEventListener('click',()=>{if(location.hash==='#admin')history.replaceState(null,'',location.pathname);adm(false)});
